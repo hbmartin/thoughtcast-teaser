@@ -1,5 +1,5 @@
 {
-  "name": "waitlist-cloudflare",
+  "name": "thoughtcast-teaser",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,28 +9,14 @@
     "lint": "next lint",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "deploy:waitlist": "node scripts/switch-env.js waitlist && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "deploy:brand": "node scripts/switch-env.js brand && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.19.11",
-    "@radix-ui/react-accordion": "^1.2.10",
-    "@radix-ui/react-slot": "^1.2.2",
-    "@types/canvas-confetti": "^1.9.0",
-    "canvas-confetti": "^1.9.3",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "lucide-react": "^0.511.0",
-    "motion": "^12.12.1",
     "next": "15.5.18",
-    "next-themes": "^0.4.6",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "sonner": "^2.0.3",
-    "tailwind-merge": "^3.3.0",
-    "unicornstudio-react": "^1.4.33"
+    "react-dom": "^19.2.3"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
@@ -40,7 +26,6 @@
     "@types/react-dom": "^19",
     "prettier": "^3.5.3",
     "tailwindcss": "^4",
-    "tw-animate-css": "^1.3.0",
     "typescript": "^5",
     "wrangler": "^4.100.0"
   },
