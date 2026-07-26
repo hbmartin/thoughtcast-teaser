@@ -14,9 +14,14 @@
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.19.11",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "@react-three/postprocessing": "^3.0.4",
     "next": "15.5.18",
+    "postprocessing": "^6.39.3",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "three": "^0.182.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
@@ -24,6 +29,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.182.0",
     "prettier": "^3.5.3",
     "tailwindcss": "^4",
     "typescript": "^5",
