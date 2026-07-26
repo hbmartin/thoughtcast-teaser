@@ -22,12 +22,14 @@ varying vec3 vWorld;
 void main() {
 	float r = length(vWorld.xz);
 	vec3 col = vec3(0.0);
-	// Staggered rings emanating from beneath the prism
+	// Staggered rings emanating from beneath the pedestal, each with a
+	// finer trailing echo like a sound wavefront
 	for (int i = 0; i < 4; i++) {
 		float phase = fract(uTime * 0.12 + float(i) * 0.25);
 		float radius = phase * 7.0;
-		float ring = exp(-pow((r - radius) * 4.5, 2.0)) * (1.0 - phase);
-		col += mix(uGold, uCyan, phase * 0.8) * ring * 1.1;
+		float ring = exp(-pow((r - radius) * 6.0, 2.0)) * (1.0 - phase);
+		float echo = exp(-pow((r - radius + 0.4) * 10.0, 2.0)) * (1.0 - phase) * 0.35;
+		col += mix(uGold, uCyan, phase * 0.8) * (ring + echo) * 1.1;
 	}
 	col *= 0.55 + 0.45 * uPulse;
 	// Warm glow pool under the prism — fakes reflected light from the core

@@ -17,10 +17,10 @@ export default function Effects() {
 		<EffectComposer multisampling={0}>
 			<Bloom
 				mipmapBlur
-				luminanceThreshold={0.7}
+				luminanceThreshold={0.68}
 				luminanceSmoothing={0.3}
-				intensity={0.9}
-				radius={0.7}
+				intensity={1}
+				radius={0.75}
 			/>
 			<Vignette offset={0.2} darkness={0.75} />
 			<Noise opacity={0.04} blendFunction={BlendFunction.SOFT_LIGHT} />

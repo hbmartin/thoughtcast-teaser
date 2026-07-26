@@ -5,12 +5,12 @@ import type { Group } from "three";
 
 import { FROZEN_T } from "./palette";
 
-// Poppins SemiBold (SIL OFL), subset to the glyphs used on this page
-const FONT = "/fonts/poppins-semibold.typeface.json";
+// JetBrains Mono ExtraBold (SIL OFL), subset to the glyphs used on this page
+const FONT = "/fonts/jetbrains-mono-extrabold.typeface.json";
 const FOV_RAD = (42 * Math.PI) / 180;
 const CAM_Y = 1.6;
 const CAM_Z = 8;
-const TARGET_Y = 1;
+const TARGET_Y = 1.1;
 
 // Visible rect (width/height/center-y) of the plane at world z,
 // as seen from the camera's base position.
@@ -28,13 +28,17 @@ function clamp(v: number, min: number, max: number) {
 	return Math.min(max, Math.max(min, v));
 }
 
-function MetalMaterial() {
+function TextMaterial() {
+	// Ceramic-tech: near-white with a hard clearcoat so bevels catch sharp
+	// glints while the faces stay clean and legible
 	return (
-		<meshStandardMaterial
-			color="#e7edf4"
-			metalness={0.55}
-			roughness={0.24}
-			envMapIntensity={2.4}
+		<meshPhysicalMaterial
+			color="#eef2f7"
+			metalness={0.4}
+			roughness={0.32}
+			clearcoat={1}
+			clearcoatRoughness={0.18}
+			envMapIntensity={1.9}
 		/>
 	);
 }
@@ -65,15 +69,15 @@ function FittedText({
 				<Text3D
 					font={FONT}
 					size={size}
-					height={size * 0.16}
+					height={size * 0.1}
 					bevelEnabled
-					bevelSize={size * 0.022}
-					bevelThickness={size * 0.04}
+					bevelSize={size * 0.012}
+					bevelThickness={size * 0.022}
 					curveSegments={10}
 					letterSpacing={size * letterSpacing}
 				>
 					{text}
-					<MetalMaterial />
+					<TextMaterial />
 				</Text3D>
 			</Center>
 		</group>
@@ -115,7 +119,7 @@ export default function HeroText({ frozen }: { frozen: boolean }) {
 					text="ThoughtCast"
 					size={titleSize}
 					maxWidth={title.w * 0.84}
-					letterSpacing={0.04}
+					letterSpacing={0.1}
 				/>
 			</group>
 			<group ref={dateRef} position={[0, dateY, dateZ]}>
@@ -123,7 +127,7 @@ export default function HeroText({ frozen }: { frozen: boolean }) {
 					text="September 2026"
 					size={dateSize}
 					maxWidth={date.w * 0.72}
-					letterSpacing={0.06}
+					letterSpacing={0.16}
 				/>
 			</group>
 		</>

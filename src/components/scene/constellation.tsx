@@ -82,7 +82,7 @@ export default function Constellation({
 	frozen: boolean;
 	lowQuality: boolean;
 }) {
-	const { nodes, stars, lines } = useMemo(() => {
+	const { nodes, stars, lines, packets } = useMemo(() => {
 		const rand = mulberry32(4242);
 		const nodeCount = lowQuality ? 50 : 80;
 		const starCount = lowQuality ? 400 : 800;
@@ -141,10 +141,33 @@ export default function Constellation({
 			starPhase[i] = rand();
 		}
 
+		// Data packets: bright motes that travel along the connection lines
+		const packetCount = Math.min(lowQuality ? 14 : 26, segments);
+		const packetSegs: number[][] = [];
+		const packetSpeed: number[] = [];
+		const packetOffset: number[] = [];
+		for (let i = 0; i < packetCount; i++) {
+			const s = Math.floor(rand() * segments);
+			packetSegs.push(linePositions.slice(s * 6, s * 6 + 6));
+			packetSpeed.push(0.05 + rand() * 0.12);
+			packetOffset.push(rand());
+		}
+		const packetGeometry = new BufferGeometry();
+		packetGeometry.setAttribute(
+			"position",
+			new BufferAttribute(new Float32Array(packetCount * 3), 3),
+		);
+
 		return {
 			nodes: makePointCloud(nodePos, nodeSize, nodePhase, COLORS.node),
 			stars: makePointCloud(starPos, starSize, starPhase, COLORS.star),
 			lines: lineGeometry,
+			packets: {
+				geometry: packetGeometry,
+				segs: packetSegs,
+				speed: packetSpeed,
+				offset: packetOffset,
+			},
 		};
 	}, [lowQuality]);
 
@@ -155,8 +178,9 @@ export default function Constellation({
 			stars.geometry.dispose();
 			stars.material.dispose();
 			lines.dispose();
+			packets.geometry.dispose();
 		};
-	}, [nodes, stars, lines]);
+	}, [nodes, stars, lines, packets]);
 
 	useFrame((state) => {
 		const t = frozen ? FROZEN_T : state.clock.elapsedTime;
@@ -165,6 +189,13 @@ export default function Constellation({
 			cloud.material.uniforms.uTime.value = t;
 			cloud.material.uniforms.uPulse.value = p;
 		}
+		const attr = packets.geometry.getAttribute("position") as BufferAttribute;
+		for (let i = 0; i < packets.segs.length; i++) {
+			const [ax, ay, az, bx, by, bz] = packets.segs[i];
+			const f = (t * packets.speed[i] + packets.offset[i]) % 1;
+			attr.setXYZ(i, ax + (bx - ax) * f, ay + (by - ay) * f, az + (bz - az) * f);
+		}
+		attr.needsUpdate = true;
 	});
 
 	return (
@@ -179,6 +210,17 @@ export default function Constellation({
 					depthWrite={false}
 				/>
 			</lineSegments>
+			<points geometry={packets.geometry}>
+				<pointsMaterial
+					color="#bfe4ff"
+					size={0.07}
+					sizeAttenuation
+					transparent
+					opacity={0.9}
+					blending={AdditiveBlending}
+					depthWrite={false}
+				/>
+			</points>
 		</>
 	);
 }

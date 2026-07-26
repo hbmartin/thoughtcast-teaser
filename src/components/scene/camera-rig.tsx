@@ -5,7 +5,7 @@ import { Vector3 } from "three";
 const BASE = new Vector3(0, 1.6, 8);
 
 export default function CameraRig({ frozen }: { frozen: boolean }) {
-	const target = useMemo(() => new Vector3(0, 1, 0), []);
+	const target = useMemo(() => new Vector3(0, 1.1, 0), []);
 
 	useFrame((state) => {
 		const camera = state.camera;

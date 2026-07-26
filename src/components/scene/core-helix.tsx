@@ -105,7 +105,7 @@ export default function CoreHelix({ frozen }: { frozen: boolean }) {
 	});
 
 	return (
-		<group>
+		<group position={[0, 0.3, 0]}>
 			<group ref={groupRef}>
 				{strands.map((s, i) => (
 					<mesh key={i} geometry={s.geometry} material={s.material} />

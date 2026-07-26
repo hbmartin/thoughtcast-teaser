@@ -96,6 +96,15 @@ export default function SceneRoot({ onReady }: { onReady: () => void }) {
 							scale={6}
 							color="#8b5cf6"
 						/>
+						{/* Soft sheen in front-above so the crystal's camera-facing
+						    facets carry visible surface reflections */}
+						<Lightformer
+							intensity={1.8}
+							position={[0, 8, 8]}
+							rotation-x={Math.PI / 2.6}
+							scale={[10, 2, 1]}
+							color="#dfe9f5"
+						/>
 					</Environment>
 					<Prism frozen={reduced} lowQuality={perfLow} />
 					<CoreHelix frozen={reduced} />
