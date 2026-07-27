@@ -49,6 +49,8 @@ export default function SceneHost({
 		let firstFrameDrawn = false;
 		// loop authorized: non-reduced, init succeeded, context alive
 		let running = false;
+		// blocks async start continuations until context restoration rebuilds
+		let contextLost = false;
 		// init failed for good — the failed plate must never un-render
 		let initFailed = false;
 		// contextrestored arrived while hidden; restart deferred to unhide
@@ -156,7 +158,7 @@ export default function SceneHost({
 
 		const start = async () => {
 			const gen = ++startGen;
-			const stale = () => disposed || gen !== startGen;
+			const stale = () => disposed || contextLost || gen !== startGen;
 			applySize();
 			markSceneOnce(SCENE_MARKS.sceneInitStart);
 			markSceneOnce(SCENE_MARKS.rendererInitStart);
@@ -223,10 +225,10 @@ export default function SceneHost({
 		const onResize = () => {
 			// coalesce: at most one pending callback; it reads the live window
 			// size when it fires, so the final size of a drag always wins
-			if (disposed || resizeRaf !== 0) return;
+			if (disposed || contextLost || resizeRaf !== 0) return;
 			resizeRaf = requestAnimationFrame(() => {
 				resizeRaf = 0;
-				if (disposed) return;
+				if (disposed || contextLost) return;
 				applySize();
 				renderer.resize(layout, quality);
 				if (reduced) drawStatic();
@@ -262,12 +264,16 @@ export default function SceneHost({
 
 		const onContextLost = (e: Event) => {
 			e.preventDefault();
+			contextLost = true;
+			startGen++;
 			running = false;
 			cancelAnimationFrame(raf);
 			raf = 0;
+			pointer.detach();
 		};
 		const onContextRestored = () => {
 			if (disposed || initFailed) return;
+			contextLost = false;
 			// a hidden tab's rAF never fires; defer GPU re-init to unhide
 			if (document.hidden) {
 				pendingRestore = true;

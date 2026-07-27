@@ -94,7 +94,7 @@ vec2 ringField(vec2 p) {
 	// crests brighten existing lines as they travel
 	float crest = uCrests.y * exp(-pow((r - uCrests.x) * 14.0, 2.0))
 	            + uCrests.w * exp(-pow((r - uCrests.z) * 14.0, 2.0));
-	float fade = exp(-1.25 * r) * smoothstep(1.7, 1.0, r);
+	float fade = exp(-1.25 * r) * (1.0 - smoothstep(1.0, 1.7, r));
 	fade *= 1.0 - step(1.6, r);
 	return vec2(line * fade * (1.0 + 0.9 * crest), crest * line * fade);
 }

@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"build": "vite build",
+		"build": "pnpm typecheck && vite build",
 		"dev": "vite",
 		"start": "vite preview",
 		"lint": "biome check .",
