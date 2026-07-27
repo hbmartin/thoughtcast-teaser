@@ -66,10 +66,16 @@ export function createRenderer(): Renderer {
 		textSplit = atlas.title.h / atlas.canvas.height;
 	};
 
+	let disposed = false;
+
 	return {
 		async init(canvas, layout, q) {
 			quality = q;
 			const machine = await loadMaskedMachine();
+			// A disposed instance must never touch the canvas's shared GL
+			// context — a stale useProgram would hijack the live renderer
+			// (React StrictMode double-mounts race exactly this way).
+			if (disposed) return;
 			ctx = createGlContext(canvas, VERTEX_SRC, FRAGMENT_SRC);
 			const { gl, program } = ctx;
 			uniforms = U(gl, program);
@@ -89,7 +95,8 @@ export function createRenderer(): Renderer {
 		},
 		frame(state: FrameState, layout: SceneLayout) {
 			if (!ctx || !dataTex) return;
-			const { gl } = ctx;
+			const { gl, program } = ctx;
+			gl.useProgram(program);
 			const u = uniforms;
 
 			if (state.textEpoch !== atlasEpoch) {
@@ -183,6 +190,7 @@ export function createRenderer(): Renderer {
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
 		},
 		dispose() {
+			disposed = true;
 			if (ctx) {
 				const { gl } = ctx;
 				if (machineTex) gl.deleteTexture(machineTex);

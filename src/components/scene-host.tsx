@@ -69,7 +69,8 @@ export default function SceneHost({
 		});
 
 		let layout = solveLayout(window.innerWidth, window.innerHeight);
-		const renderer = createRenderer();
+		// mutable: context restoration retires the instance and builds a new one
+		let renderer = createRenderer();
 
 		const applySize = () => {
 			layout = solveLayout(window.innerWidth, window.innerHeight);
@@ -173,7 +174,9 @@ export default function SceneHost({
 		const onContextRestored = () => {
 			if (disposed) return;
 			// Sim state lives out here, so a fresh renderer resumes seamlessly.
+			// dispose() retires an instance for good — always re-create.
 			renderer.dispose();
+			renderer = createRenderer();
 			start();
 		};
 
