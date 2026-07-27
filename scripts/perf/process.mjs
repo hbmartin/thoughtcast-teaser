@@ -1,6 +1,5 @@
 import { spawn } from "node:child_process";
 import net from "node:net";
-import path from "node:path";
 
 export function run(command, args, options = {}) {
 	return new Promise((resolve, reject) => {
@@ -50,24 +49,17 @@ export async function getFreePort() {
 }
 
 export function startServer(cwd, port) {
-	const nextExecutable = path.join(
+	return spawn("pnpm", ["start"], {
 		cwd,
-		"node_modules",
-		"next",
-		"dist",
-		"bin",
-		"next",
-	);
-	return spawn(
-		process.execPath,
-		[nextExecutable, "start", "-p", String(port)],
-		{
-			cwd,
-			env: { ...process.env, NODE_ENV: "production" },
-			stdio: "inherit",
-			detached: process.platform !== "win32",
+		env: {
+			...process.env,
+			NODE_ENV: "production",
+			HOST: "127.0.0.1",
+			PORT: String(port),
 		},
-	);
+		stdio: "inherit",
+		detached: process.platform !== "win32",
+	});
 }
 
 export async function waitForServer(url, timeout = 30_000) {
