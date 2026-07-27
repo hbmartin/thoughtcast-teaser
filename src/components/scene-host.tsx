@@ -157,6 +157,7 @@ export default function SceneHost({
 		};
 
 		const start = async () => {
+			cancelLate();
 			const gen = ++startGen;
 			const stale = () => disposed || contextLost || gen !== startGen;
 			applySize();

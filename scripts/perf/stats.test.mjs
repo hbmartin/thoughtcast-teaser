@@ -5,6 +5,7 @@ import {
 	compareResults,
 	evaluateThreshold,
 	profileFingerprint,
+	renderResultMarkdown,
 	summarize,
 } from "./stats.mjs";
 
@@ -109,6 +110,46 @@ test("an incompatible anchor is reported and skipped", () => {
 	assert.match(comparison.warnings.join("\n"), /incompatible/);
 });
 
+test("a base/head fingerprint mismatch is a hard failure", () => {
+	const comparison = compareResults({
+		base: result("base", 1_000, 2_000, "profile-2"),
+		head: result("head", 1_000, 2_000),
+	});
+	assert.equal(comparison.passed, false);
+	assert.match(comparison.failures.join("\n"), /fingerprints differ/);
+});
+
+test("missing samples fail profile validation", () => {
+	const head = result("head", 1_000, 2_000);
+	head.profiles.mobile.config.runs = 3;
+	const comparison = compareResults({
+		base: result("base", 1_000, 2_000),
+		head,
+	});
+	assert.equal(comparison.passed, false);
+	assert.match(comparison.failures.join("\n"), /1\/3 successful samples/);
+});
+
+test("invalid samples fail profile validation", () => {
+	const head = result("head", 1_000, 2_000);
+	head.profiles.mobile.samples[0].valid = false;
+	head.profiles.mobile.samples[0].errors.push("page failed");
+	const comparison = compareResults({
+		base: result("base", 1_000, 2_000),
+		head,
+	});
+	assert.equal(comparison.passed, false);
+	assert.match(comparison.failures.join("\n"), /page failed/);
+});
+
+test("non-gated profiles do not fail the comparison", () => {
+	const base = result("base", 1_000, 2_000);
+	const head = result("head", 1_000, 2_000);
+	delete base.profiles.desktop;
+	delete head.profiles.desktop;
+	assert.equal(compareResults({ base, head }).passed, true);
+});
+
 test("missing required metrics are hard failures", () => {
 	const head = result("head", 1_000, 2_000);
 	delete head.profiles.mobile.summary.metrics.firstCompleteFrame;
@@ -130,4 +171,22 @@ test("profile fingerprints change with benchmark inputs", () => {
 		profileFingerprint({ ...common, profile: { width: 390 } }),
 		profileFingerprint({ ...common, profile: { width: 400 } }),
 	);
+});
+
+test("profile fingerprints remain stable for a fixed input", () => {
+	assert.equal(
+		profileFingerprint({
+			profileVersion: 1,
+			browserVersion: "Chrome/1",
+			nodeVersion: "v22.13.0",
+			profile: { width: 390 },
+		}),
+		"6a33bacb7aca2c04",
+	);
+});
+
+test("result rendering tolerates an unfinished profile summary", () => {
+	const benchmarkResult = result("head", 1_000, 2_000);
+	benchmarkResult.profiles.mobile.summary = null;
+	assert.doesNotThrow(() => renderResultMarkdown(benchmarkResult));
 });

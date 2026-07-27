@@ -24,10 +24,14 @@ jobs:
     name: initial-load-performance
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    concurrency:
+      group: initial-load-performance-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
         with:
           version: 11.17.0

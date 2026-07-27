@@ -16,6 +16,7 @@ import {
 	paintFieldTicks,
 	paintRingPlate,
 	paintVignette,
+	smoothstep,
 } from "../canvas-shared/engraving";
 import { createGrain, type Grain } from "../canvas-shared/grain";
 import { createLayer, type Layer } from "../canvas-shared/layers";
@@ -41,11 +42,6 @@ const BLOT_RADIUS = 38;
 
 function mix(a: number, b: number, k: number): number {
 	return a + (b - a) * k;
-}
-
-function smoothstep(e0: number, e1: number, x: number): number {
-	const t = Math.min(Math.max((x - e0) / (e1 - e0), 0), 1);
-	return t * t * (3 - 2 * t);
 }
 
 function mixRgb(a: Rgb, b: Rgb, k: number): Rgb {
