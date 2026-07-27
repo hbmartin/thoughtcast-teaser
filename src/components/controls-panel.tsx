@@ -23,6 +23,7 @@ function ToggleRow({
 	return (
 		<button
 			type="button"
+			aria-pressed={value}
 			onClick={onToggle}
 			className="flex w-full items-center justify-between gap-6 py-1 text-left tracking-[0.18em] uppercase text-[11px] text-[#d6d0c2]/80 hover:text-[#d6d0c2]"
 		>

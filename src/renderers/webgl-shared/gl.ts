@@ -33,15 +33,31 @@ export function createGlContext(
 		return shader;
 	};
 
+	// createGlContext throws before returning a disposer, so every failure
+	// path below must delete what it already allocated
 	const vs = compile(gl.VERTEX_SHADER, vertexSrc);
-	const fs = compile(gl.FRAGMENT_SHADER, fragmentSrc);
+	let fs: WebGLShader;
+	try {
+		fs = compile(gl.FRAGMENT_SHADER, fragmentSrc);
+	} catch (err) {
+		gl.deleteShader(vs);
+		throw err;
+	}
 	const program = gl.createProgram();
-	if (!program) throw new Error("createProgram failed");
+	if (!program) {
+		gl.deleteShader(vs);
+		gl.deleteShader(fs);
+		throw new Error("createProgram failed");
+	}
 	gl.attachShader(program, vs);
 	gl.attachShader(program, fs);
 	gl.linkProgram(program);
 	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-		throw new Error(`program link error:\n${gl.getProgramInfoLog(program)}`);
+		const log = gl.getProgramInfoLog(program);
+		gl.deleteProgram(program);
+		gl.deleteShader(vs);
+		gl.deleteShader(fs);
+		throw new Error(`program link error:\n${log}`);
 	}
 	gl.useProgram(program);
 

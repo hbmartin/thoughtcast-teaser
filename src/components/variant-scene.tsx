@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ASSET_PATHS } from "~/lib/scene/constants";
 import {
 	markSceneOnce,
 	measureSceneOnce,
@@ -10,10 +11,11 @@ import {
 import type { RendererFactory, VariantId } from "~/lib/scene/types";
 import { rendererModule } from "~/renderers/registry";
 import ControlsPanel from "./controls-panel";
-import SceneHost from "./scene-host";
+import SceneHost, { ARIA_LABEL } from "./scene-host";
 
 export default function VariantScene({ variant }: { variant: VariantId }) {
 	const [factory, setFactory] = useState<RendererFactory | null>(null);
+	const [moduleFailed, setModuleFailed] = useState(false);
 
 	useEffect(() => {
 		let cancelled = false;
@@ -34,6 +36,7 @@ export default function VariantScene({ variant }: { variant: VariantId }) {
 				if (!cancelled) {
 					markSceneOnce(SCENE_MARKS.rendererModuleFailed, { variant });
 					console.error("renderer module failed:", error);
+					setModuleFailed(true);
 				}
 			});
 		return () => {
@@ -46,7 +49,16 @@ export default function VariantScene({ variant }: { variant: VariantId }) {
 			{factory ? (
 				<SceneHost createRenderer={factory} />
 			) : (
-				<main className="fixed inset-0 bg-[#0a0a0a]" />
+				<main className="fixed inset-0 bg-[#0a0a0a]">
+					{moduleFailed && (
+						// biome-ignore lint/performance/noImgElement: The fallback must bypass image optimization if module loading fails.
+						<img
+							src={ASSET_PATHS.plateFull}
+							alt={ARIA_LABEL}
+							className="absolute inset-0 h-full w-full object-contain"
+						/>
+					)}
+				</main>
 			)}
 			<ControlsPanel variant={variant} />
 		</>

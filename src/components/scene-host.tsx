@@ -25,8 +25,8 @@ import type {
 	Settings,
 } from "~/lib/scene/types";
 
-const ARIA_LABEL =
-	"An Escher-style engraving: an impossible machine of staircases, cylinders and screws narrows into a fountain-pen nib, casting slow ripples across dark water where a seismograph line and waveform record the signal. ThoughtCast — Thoughts, transmitted. September 2026.";
+export const ARIA_LABEL =
+	"An Escher-style engraving: an impossible machine of staircases, cylinders and screws narrows into a fountain-pen nib, casting slow ripples across dark water where a seismograph line and waveform record the signal. ThoughtCast — Thoughts, transmitted. October 2026.";
 
 /** A curated moment for prefers-reduced-motion: crest mid-bloom, chart alive. */
 const FROZEN_T = 4.0;
@@ -46,8 +46,20 @@ export default function SceneHost({
 		if (!canvas) return;
 
 		let disposed = false;
+		// nonzero iff a loop callback is pending
 		let raf = 0;
 		let firstFrameDrawn = false;
+		// loop authorized: non-reduced, init succeeded, context alive
+		let running = false;
+		// init failed for good — the failed plate must never un-render
+		let initFailed = false;
+		// contextrestored arrived while hidden; restart deferred to unhide
+		let pendingRestore = false;
+		// separate id: the loop overwrites `raf` every frame
+		let resizeRaf = 0;
+		// stale in-flight start() continuations bail when superseded
+		let startGen = 0;
+		const listeners = new AbortController();
 
 		const reduced = window.matchMedia(
 			"(prefers-reduced-motion: reduce)",
@@ -137,7 +149,7 @@ export default function SceneHost({
 		};
 
 		const loop = () => {
-			if (disposed) return;
+			if (disposed || !running) return;
 			const t = clock.now();
 			renderer.frame(buildFrame(t, clock.dt()), layout);
 			completeFirstFrame();
@@ -145,6 +157,8 @@ export default function SceneHost({
 		};
 
 		const start = async () => {
+			const gen = ++startGen;
+			const stale = () => disposed || gen !== startGen;
 			applySize();
 			markSceneOnce(SCENE_MARKS.sceneInitStart);
 			markSceneOnce(SCENE_MARKS.rendererInitStart);
@@ -171,22 +185,25 @@ export default function SceneHost({
 			});
 			try {
 				const [, fontResult] = await Promise.all([rendererInit, fontsReady]);
-				if (!disposed && !fontResult.loaded) {
+				if (!stale() && !fontResult.loaded) {
 					cancelLate = onFontsLate(() => {
-						if (disposed) return;
+						if (stale()) return;
 						textEpoch++;
 						markSceneOnce(SCENE_MARKS.fontLateReady);
 					});
 				}
 			} catch (err) {
-				if (!disposed) {
+				if (!stale()) {
 					console.error("scene init failed:", err);
 					markSceneOnce(SCENE_MARKS.sceneFailed);
+					initFailed = true;
+					running = false;
+					pendingRestore = false;
 					setSceneState("failed");
 				}
 				return;
 			}
-			if (disposed) return;
+			if (stale()) return;
 			renderer.resize(layout, quality);
 			markSceneOnce(SCENE_MARKS.rendererResizeEnd);
 			measureSceneOnce(
@@ -198,58 +215,88 @@ export default function SceneHost({
 				drawStatic();
 				completeFirstFrame();
 			} else {
+				// stable handler inside the tracker — the DOM dedupes re-adds on restart
 				pointer.attach();
-				raf = requestAnimationFrame(loop);
+				running = true;
+				if (!document.hidden && raf === 0) raf = requestAnimationFrame(loop);
 			}
 		};
 
 		const onResize = () => {
-			if (disposed) return;
-			applySize();
-			renderer.resize(layout, quality);
-			if (reduced) drawStatic();
+			// coalesce: at most one pending callback; it reads the live window
+			// size when it fires, so the final size of a drag always wins
+			if (disposed || resizeRaf !== 0) return;
+			resizeRaf = requestAnimationFrame(() => {
+				resizeRaf = 0;
+				if (disposed) return;
+				applySize();
+				renderer.resize(layout, quality);
+				if (reduced) drawStatic();
+			});
+		};
+
+		const restartRenderer = () => {
+			running = false;
+			cancelAnimationFrame(raf);
+			raf = 0;
+			// Sim state lives out here, so a fresh renderer resumes seamlessly.
+			// dispose() retires an instance for good — always re-create.
+			renderer.dispose();
+			renderer = createRenderer();
+			void start();
 		};
 
 		const onVisibility = () => {
 			if (document.hidden) {
 				clock.pause();
 				cancelAnimationFrame(raf);
+				raf = 0;
 			} else {
 				clock.resume();
-				if (!reduced && !disposed) raf = requestAnimationFrame(loop);
+				if (pendingRestore) {
+					pendingRestore = false;
+					restartRenderer();
+				} else if (running && raf === 0) {
+					raf = requestAnimationFrame(loop);
+				}
 			}
 		};
 
 		const onContextLost = (e: Event) => {
 			e.preventDefault();
+			running = false;
 			cancelAnimationFrame(raf);
+			raf = 0;
 		};
 		const onContextRestored = () => {
-			if (disposed) return;
-			// Sim state lives out here, so a fresh renderer resumes seamlessly.
-			// dispose() retires an instance for good — always re-create.
-			renderer.dispose();
-			renderer = createRenderer();
-			start();
+			if (disposed || initFailed) return;
+			// a hidden tab's rAF never fires; defer GPU re-init to unhide
+			if (document.hidden) {
+				pendingRestore = true;
+				return;
+			}
+			restartRenderer();
 		};
 
-		window.addEventListener("resize", onResize);
-		document.addEventListener("visibilitychange", onVisibility);
-		canvas.addEventListener("webglcontextlost", onContextLost);
-		canvas.addEventListener("webglcontextrestored", onContextRestored);
+		const opts = { signal: listeners.signal };
+		window.addEventListener("resize", onResize, opts);
+		document.addEventListener("visibilitychange", onVisibility, opts);
+		canvas.addEventListener("webglcontextlost", onContextLost, opts);
+		canvas.addEventListener("webglcontextrestored", onContextRestored, opts);
 
 		start();
 
 		return () => {
 			disposed = true;
+			running = false;
 			cancelAnimationFrame(raf);
+			raf = 0;
+			cancelAnimationFrame(resizeRaf);
+			resizeRaf = 0;
 			cancelLate();
 			unsubscribe();
 			pointer.detach();
-			window.removeEventListener("resize", onResize);
-			document.removeEventListener("visibilitychange", onVisibility);
-			canvas.removeEventListener("webglcontextlost", onContextLost);
-			canvas.removeEventListener("webglcontextrestored", onContextRestored);
+			listeners.abort();
 			renderer.dispose();
 		};
 	}, [createRenderer]);

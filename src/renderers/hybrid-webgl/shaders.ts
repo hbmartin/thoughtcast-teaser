@@ -67,7 +67,8 @@ vec2 ringField(vec2 p) {
 	vec2 d = p - uRippleCenter;
 	float rc = ellipseR(d);
 	float r = rc / uMaxRadius;
-	if (r > 1.6) return vec2(0.0);
+	// no early return before fwidth: a 2x2 quad straddling the cutoff would
+	// see undefined derivatives — mask the contribution at the end instead
 	float theta = atan(d.y / uSquash, d.x);
 
 	float N = 58.0;
@@ -94,6 +95,7 @@ vec2 ringField(vec2 p) {
 	float crest = uCrests.y * exp(-pow((r - uCrests.x) * 14.0, 2.0))
 	            + uCrests.w * exp(-pow((r - uCrests.z) * 14.0, 2.0));
 	float fade = exp(-1.25 * r) * smoothstep(1.7, 1.0, r);
+	fade *= 1.0 - step(1.6, r);
 	return vec2(line * fade * (1.0 + 0.9 * crest), crest * line * fade);
 }
 
@@ -222,8 +224,11 @@ void main() {
 		// heat refraction on the lower pen region
 		tuv += refr * 0.4 / vec2(uMachineRect.z, uMachineRect.w);
 		vec4 m = texture(uMachineTex, tuv); // premultiplied
-		// stochastic dither into the procedural field at the crop edges
-		float edge = min(min(mp.x, uMachineRect.z - mp.x), mp.y) / (70.0 * uScale);
+		// stochastic dither into the procedural field at the crop edges.
+		// bottom edge deliberately excluded: the nib silhouette is already
+		// alpha-masked (masked-machine.ts), matching the canvas featherMachine
+		float edge = min(min(mp.x, uMachineRect.z - mp.x), mp.y)
+		           / (70.0 * max(uScale, 0.6));
 		float blend = clamp(edge, 0.0, 1.0);
 		float keep = step(hash2(floor(p * uDpr)), blend);
 		m *= keep;

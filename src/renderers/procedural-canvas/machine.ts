@@ -31,8 +31,6 @@ const PAPER_SHADE = "rgb(170,162,144)";
 const PAPER_DARK = "rgb(118,110,94)";
 
 export interface MachineOpts {
-	t: number;
-	partsOn: boolean;
 	/** 1 blocking, 2 structure, 3 engraving */
 	stage: 1 | 2 | 3;
 }
@@ -116,9 +114,6 @@ function poly(
 	}
 }
 
-/** Global default for engraved shading, set per drawMachine call (stage 3). */
-let HATCH_ON = false;
-
 /** Hatch a convex quad with parallel ink lines — endpoints and alpha jitter
  * per line so the shading reads engraved, not plotted. */
 function hatchQuad(
@@ -201,7 +196,7 @@ function box(
 	poly(ctx, rightFace, o.rightTone ?? PAPER_SHADE, e);
 	poly(ctx, leftFace, o.leftTone ?? PAPER_DARK, e);
 	poly(ctx, topFace, o.topTone ?? PAPER, e);
-	if (o.hatch ?? HATCH_ON) {
+	if (o.hatch) {
 		hatchQuad(ctx, rightFace, HATCH_VERT, 4.5, 0.4);
 		hatchQuad(ctx, leftFace, HATCH_VERT, 3.2, 0.5);
 		// cross-hatch the darkest face
@@ -300,8 +295,9 @@ function staircase(
 	rise: number,
 	depth: number,
 	dir: 1 | -1 = 1,
-	edge = 0.85,
+	opts: { edge?: number; hatch?: boolean } = {},
 ) {
+	const edge = opts.edge ?? 0.85;
 	const D = (du: number, dv: number, dw: number): [number, number, number] =>
 		dir === 1 ? [du, dv, dw] : [dv, du, dw];
 	for (let i = 0; i < steps; i++) {
@@ -321,7 +317,7 @@ function staircase(
 			[...px(ro, ...D(0, 0, -rise))],
 		];
 		poly(ctx, riser, PAPER_SHADE, edge);
-		if (HATCH_ON) hatchQuad(ctx, riser, HATCH_VERT, 3.4, 0.4);
+		if (opts.hatch) hatchQuad(ctx, riser, HATCH_VERT, 3.4, 0.4);
 		const side: [number, number][] = [
 			[...o],
 			[...px(o, ...D(-tread, 0, 0))],
@@ -329,7 +325,7 @@ function staircase(
 			[...px(o, ...D(0, 0, -rise))],
 		];
 		poly(ctx, side, PAPER_DARK, edge * 0.8);
-		if (HATCH_ON) hatchQuad(ctx, side, HATCH_VERT, 2.8, 0.5);
+		if (opts.hatch) hatchQuad(ctx, side, HATCH_VERT, 2.8, 0.5);
 	}
 }
 
@@ -360,8 +356,6 @@ function lattice(
 			poly(ctx, [q[0], q[1], q[2], q[3]], INK, 0);
 		}
 	}
-	// window frame strokes
-	ctx.strokeStyle = INK;
 }
 
 /** Thin rod between two screen points, with rounded ends. */
@@ -712,7 +706,6 @@ function darkMass(ctx: Ctx2D) {
 
 export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 	const hatchOn = opts.stage >= 3;
-	HATCH_ON = hatchOn;
 
 	ctx.save();
 	ctx.lineJoin = "round";
@@ -729,6 +722,7 @@ export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 	});
 	// dark under-structure block below the frame
 	box(ctx, [560, 930], 180, 120, 70, {
+		hatch: hatchOn,
 		topTone: "rgb(70,66,54)",
 		rightTone: "rgb(48,45,37)",
 		leftTone: "rgb(34,32,26)",
@@ -797,7 +791,7 @@ export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 		ctx.stroke();
 	}
 	// finial on the tower platform
-	box(ctx, [716, 172], 70, 52, 16, {});
+	box(ctx, [716, 172], 70, 52, 16, { hatch: hatchOn });
 	finial(ctx, [790, 158], 1.0);
 	// screws on the lattice roof
 	screw(ctx, [560, 172], 54, 4.2);
@@ -808,13 +802,13 @@ export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 	screw(ctx, [880, 268], 40, 3.4);
 	screw(ctx, [838, 296], 34, 3.0);
 	// C-clamp on the beam + screw
-	box(ctx, [912, 342], 52, 40, 46, {});
+	box(ctx, [912, 342], 52, 40, 46, { hatch: hatchOn });
 	screw(ctx, [948, 262], 46, 4.0);
 	// right head post with the big dial
 	box(ctx, [952, 452], 96, 60, 108, { hatch: hatchOn });
 	// stacked bracket blocks flanking the head post
-	box(ctx, [1022, 420], 44, 34, 52, {});
-	box(ctx, [938, 500], 40, 30, 36, {});
+	box(ctx, [1022, 420], 44, 34, 52, { hatch: hatchOn });
+	box(ctx, [938, 500], 40, 30, 36, { hatch: hatchOn });
 	dialKnob(ctx, [1014, 330], 26);
 
 	/* ---------- telescope (points up-right along +u) ---------- */
@@ -827,7 +821,7 @@ export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 	// eyepiece collar meets the lattice block
 	cylinder(ctx, [536, 346], "u", 22, 40, {});
 	// clamp assembly above the tube's left end (with its window opening)
-	box(ctx, [262, 338], 92, 52, 68, {});
+	box(ctx, [262, 338], 92, 52, 68, { hatch: hatchOn });
 	poly(
 		ctx,
 		[
@@ -858,9 +852,9 @@ export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 
 	/* ---------- the grand staircase (L-shaped, impossible) ---------- */
 	// upper run: descends down-right (-v) from the lattice tower
-	staircase(ctx, [795, 390], 6, 22, 16, 44, -1);
+	staircase(ctx, [795, 390], 6, 22, 16, 44, -1, { hatch: hatchOn });
 	// lower run: descends down-left (-u) toward the left post
-	staircase(ctx, [870, 458], 9, 24, 15, 46, 1);
+	staircase(ctx, [870, 458], 9, 24, 15, 46, 1, { hatch: hatchOn });
 	// railing pins along the lower run's outer edge
 	for (let i = 0; i < 5; i++) {
 		const o2 = px([870, 458], -i * 48 - 10, 46, -i * 30 - 8);
@@ -874,9 +868,9 @@ export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 		ctx.stroke();
 	}
 	// return platform at the corner
-	box(ctx, [858, 492], 56, 48, 24, {});
+	box(ctx, [858, 492], 56, 48, 24, { hatch: hatchOn });
 	// open bracket window under the platform
-	box(ctx, [916, 662], 64, 40, 58, {});
+	box(ctx, [916, 662], 64, 40, 58, { hatch: hatchOn });
 	poly(
 		ctx,
 		[
@@ -895,7 +889,7 @@ export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 	// long beam along u under the telescope
 	box(ctx, [262, 652], 270, 34, 30, { hatch: hatchOn });
 	// staircase riding the beam, descending down-left onto the base
-	staircase(ctx, [418, 648], 10, 16, 7, 40, 1);
+	staircase(ctx, [418, 648], 10, 16, 7, 40, 1, { hatch: hatchOn });
 	// screws with disc heads
 	screw(ctx, [300, 655], 62, 4.4);
 	screw(ctx, [268, 690], 48, 3.8);
@@ -904,7 +898,7 @@ export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 	coilScrew(ctx, [572, 730], 66, 6);
 	// tall vertical guide rod with clamp
 	rod(ctx, [400, 762], [400, 512], 3.2, PAPER_SHADE);
-	box(ctx, [386, 596], 30, 22, 18, {});
+	box(ctx, [386, 596], 30, 22, 18, { hatch: hatchOn });
 
 	/* ---------- measuring post (far left, tall) ---------- */
 	box(ctx, [222, 1010], 44, 36, 190, { hatch: hatchOn });
@@ -922,7 +916,7 @@ export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 
 	/* ---------- right-side details ---------- */
 	// bracket shelf on the right post
-	box(ctx, [930, 668], 100, 40, 40, {});
+	box(ctx, [930, 668], 100, 40, 40, { hatch: hatchOn });
 	// knob rods anchored into the right post
 	knobRod(ctx, [1005, 485], [1082, 438], 3.0);
 	knobRod(ctx, [1010, 655], [1092, 668], 3.0);
@@ -934,7 +928,7 @@ export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 	// floating cubelet (detached impossible fragment)
 	box(ctx, [1082, 782], 54, 44, 50, { hatch: hatchOn });
 	// small stair fragment below-right of the cubelet
-	staircase(ctx, [1150, 716], 4, 24, 18, 30, -1);
+	staircase(ctx, [1150, 716], 4, 24, 18, 30, -1, { hatch: hatchOn });
 
 	/* ---------- bottom convergence ---------- */
 	// left vertical post of the bottom cluster
@@ -947,8 +941,8 @@ export function drawMachine(ctx: CanvasRenderingContext2D, opts: MachineOpts) {
 	// right one along -u
 	box(ctx, [658, 1005], 200, 42, 44, { hatch: hatchOn });
 	// blocks stacked at the right beam's top end
-	box(ctx, [690, 908], 60, 44, 40, {});
-	staircase(ctx, [850, 905], 5, 24, 18, 32, 1);
+	box(ctx, [690, 908], 60, 44, 40, { hatch: hatchOn });
+	staircase(ctx, [850, 905], 5, 24, 18, 32, 1, { hatch: hatchOn });
 	bellCollar(ctx);
 
 	/* ---------- the pen ---------- */

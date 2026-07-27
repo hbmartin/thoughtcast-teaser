@@ -207,6 +207,9 @@ export function createRenderer(): Renderer {
 				if (dataTex) gl.deleteTexture(dataTex.tex);
 				ctx.dispose();
 			}
+			plateTex = null;
+			textTex = null;
+			dataTex = null;
 			ctx = null;
 		},
 	};
