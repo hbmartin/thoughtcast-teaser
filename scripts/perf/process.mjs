@@ -49,6 +49,8 @@ export async function getFreePort() {
 }
 
 export function startServer(cwd, port) {
+	// pnpm is a .cmd shim on Windows and only resolves through a shell; on
+	// POSIX a detached group lets stopServer signal the whole pnpm→server tree
 	return spawn("pnpm", ["start"], {
 		cwd,
 		env: {
@@ -58,6 +60,7 @@ export function startServer(cwd, port) {
 			PORT: String(port),
 		},
 		stdio: "inherit",
+		shell: process.platform === "win32",
 		detached: process.platform !== "win32",
 	});
 }
@@ -105,6 +108,8 @@ export async function waitForServer(url, timeout = 30_000, child = null) {
 				Math.max(1, deadline - Date.now()),
 				child,
 			);
+			// the body is never read; cancel to release the keep-alive socket
+			await response.body?.cancel();
 			if (response.ok) return;
 			lastError = new Error(`server returned ${response.status}`);
 		} catch (error) {
@@ -143,7 +148,12 @@ export async function startReadyServer(
 			return { child, port: candidatePort, url };
 		} catch (error) {
 			const exitedEarly = hasExited(child);
-			await stopServer(child);
+			try {
+				await stopServer(child);
+			} catch (stopError) {
+				// best-effort cleanup; the readiness error below is the diagnosis
+				console.error(`server cleanup failed: ${stopError.message}`);
+			}
 			lastError = error;
 			if (port !== null || !exitedEarly) throw error;
 		}
@@ -153,32 +163,72 @@ export async function startReadyServer(
 	);
 }
 
-export async function stopServer(child) {
-	if (!child || hasExited(child)) return;
-	const exited = new Promise((resolve) => child.once("exit", resolve));
+function signalGroup(pid, signal) {
 	try {
-		if (process.platform === "win32") child.kill("SIGTERM");
-		else process.kill(-child.pid, "SIGTERM");
-	} catch (error) {
-		if (!hasExited(child)) throw error;
+		process.kill(-pid, signal);
+		return true;
+	} catch {
+		// ESRCH: every process in the group is already gone
+		return false;
 	}
-	let gracefulTimeout;
-	await Promise.race([
-		exited,
-		new Promise((resolve) => {
-			gracefulTimeout = setTimeout(resolve, 5_000);
-		}),
-	]);
-	clearTimeout(gracefulTimeout);
-	if (!hasExited(child)) {
-		try {
-			if (process.platform === "win32") child.kill("SIGKILL");
-			else process.kill(-child.pid, "SIGKILL");
-		} catch (error) {
-			if (!hasExited(child)) throw error;
+}
+
+async function waitForGroupExit(pid, timeout) {
+	const deadline = Date.now() + timeout;
+	while (signalGroup(pid, 0)) {
+		if (Date.now() >= deadline) return false;
+		await new Promise((resolve) => setTimeout(resolve, 100));
+	}
+	return true;
+}
+
+export async function stopServer(child, { gracePeriodMs = 5_000 } = {}) {
+	if (!child || !Number.isInteger(child.pid)) return;
+	if (process.platform === "win32") {
+		if (hasExited(child)) return;
+		const exited = new Promise((resolve) => child.once("exit", resolve));
+		// Windows has no process groups; taskkill /t fells the pnpm→server tree
+		await run("taskkill", ["/pid", String(child.pid), "/t", "/f"], {
+			stdio: "ignore",
+			allowFailure: true,
+		});
+		let fallbackTimer;
+		await Promise.race([
+			exited,
+			new Promise((resolve) => {
+				fallbackTimer = setTimeout(resolve, gracePeriodMs);
+			}),
+		]);
+		clearTimeout(fallbackTimer);
+		if (!hasExited(child)) {
+			child.kill("SIGKILL");
+			await exited;
 		}
-		await exited;
+		return;
 	}
+	// Signal the whole detached group even when the pnpm wrapper has already
+	// exited: the server grandchild shares the group and may still hold the port.
+	const exited = hasExited(child)
+		? null
+		: new Promise((resolve) => child.once("exit", resolve));
+	if (!signalGroup(child.pid, "SIGTERM")) return;
+	if (exited) {
+		let gracefulTimeout;
+		await Promise.race([
+			exited,
+			new Promise((resolve) => {
+				gracefulTimeout = setTimeout(resolve, gracePeriodMs);
+			}),
+		]);
+		clearTimeout(gracefulTimeout);
+	} else {
+		await waitForGroupExit(child.pid, gracePeriodMs);
+	}
+	if (signalGroup(child.pid, 0)) {
+		signalGroup(child.pid, "SIGKILL");
+		await waitForGroupExit(child.pid, gracePeriodMs);
+	}
+	if (exited && !hasExited(child)) await exited;
 }
 
 export function argumentValue(args, name, fallback = null) {

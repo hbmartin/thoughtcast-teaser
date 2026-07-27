@@ -6,7 +6,17 @@
 	"assets": {
 		"directory": "./dist",
 		"binding": "ASSETS",
-		"run_worker_first": true,
+		// keep static files on the asset path: public/_headers (immutable
+		// caching for /assets/*) is not applied to responses served through
+		// the Worker, and HTML is the only content the Worker rewrites
+		"run_worker_first": [
+			"/*",
+			"!/assets/*",
+			"!/fonts/*",
+			"!/scene/*",
+			"!/icon.svg",
+			"!/og.png"
+		],
 		"not_found_handling": "single-page-application"
 	}
 }

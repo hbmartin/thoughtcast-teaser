@@ -150,6 +150,18 @@ test("non-gated profiles do not fail the comparison", () => {
 	assert.equal(compareResults({ base, head }).passed, true);
 });
 
+test("invalid non-gated profiles warn without failing", () => {
+	const head = result("head", 1_000, 2_000);
+	head.profiles.desktop.samples[0].valid = false;
+	head.profiles.desktop.samples[0].errors.push("desktop page failed");
+	const comparison = compareResults({
+		base: result("base", 1_000, 2_000),
+		head,
+	});
+	assert.equal(comparison.passed, true);
+	assert.match(comparison.warnings.join("\n"), /desktop page failed/);
+});
+
 test("missing required metrics are hard failures", () => {
 	const head = result("head", 1_000, 2_000);
 	delete head.profiles.mobile.summary.metrics.firstCompleteFrame;

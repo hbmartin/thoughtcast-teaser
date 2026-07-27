@@ -44,6 +44,11 @@ function rewriteMetadata(request: Request, response: Response): Response {
 		})
 		.on('meta[name="description"]', contentHandler(metadata.description))
 		.on('meta[name="robots"]', contentHandler(metadata.robots))
+		.on('link[rel="canonical"]', {
+			element(element) {
+				element.setAttribute("href", metadata.canonicalUrl);
+			},
+		})
 		.on('meta[property="og:title"]', contentHandler(metadata.title))
 		.on('meta[property="og:description"]', contentHandler(metadata.description))
 		.on('meta[property="og:url"]', contentHandler(metadata.canonicalUrl))
@@ -57,6 +62,10 @@ function rewriteMetadata(request: Request, response: Response): Response {
 	const headers = new Headers(rewritten.headers);
 	headers.set("X-Robots-Tag", metadata.robots);
 	headers.delete("Content-Length");
+	// the asset's validators no longer describe the rewritten body; keeping
+	// them would let browsers revalidate to a 304 against stale metadata
+	headers.delete("ETag");
+	headers.delete("Last-Modified");
 	return new Response(rewritten.body, {
 		headers,
 		status: metadata.status,
@@ -68,7 +77,9 @@ export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const response = await env.ASSETS.fetch(request);
 		const contentType = response.headers.get("Content-Type") ?? "";
-		return contentType.includes("text/html")
+		// only rewrite full responses: transforming a bodyless 304/206 would
+		// re-wrap it as a blank 200/404
+		return response.status === 200 && contentType.includes("text/html")
 			? rewriteMetadata(request, response)
 			: response;
 	},

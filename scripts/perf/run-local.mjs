@@ -62,7 +62,14 @@ const workingTreeDirty = Boolean(
 		})
 	).stdout,
 );
-const requestedPort = Number(argumentValue(args, "port")) || null;
+const portArgument = argumentValue(args, "port");
+const requestedPort = portArgument === null ? null : Number(portArgument);
+if (
+	requestedPort !== null &&
+	(!Number.isInteger(requestedPort) || requestedPort <= 0)
+) {
+	throw new Error(`invalid --port value: ${portArgument}`);
+}
 const server = await startReadyServer(repo, {
 	port: requestedPort,
 	attempts: requestedPort ? 1 : 3,
@@ -102,5 +109,8 @@ try {
 	console.log(`results: ${outDir}`);
 	if (!comparison.passed) process.exitCode = 1;
 } finally {
-	await stopServer(server.child);
+	await stopServer(server.child).catch((error) => {
+		// best-effort cleanup; keep any benchmark failure as the exit reason
+		console.error(`server cleanup failed: ${error.message}`);
+	});
 }
