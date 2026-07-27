@@ -30,6 +30,10 @@ export const PERFORMANCE_PROFILES = {
 	},
 };
 
+export const GATED_PROFILES = Object.entries(PERFORMANCE_PROFILES)
+	.filter(([, profile]) => profile.gate)
+	.map(([name]) => name);
+
 export const REQUIRED_MARKS = [
 	"thoughtcast:renderer-module:start",
 	"thoughtcast:renderer-module:end",

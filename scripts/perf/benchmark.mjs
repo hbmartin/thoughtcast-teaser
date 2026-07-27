@@ -90,8 +90,7 @@ async function configurePage(page, profile) {
 	});
 }
 
-function attachErrorCollectors(page) {
-	const errors = [];
+function attachErrorCollectors(page, errors) {
 	page.on("console", (message) => {
 		if (message.type() === "error") errors.push(`console: ${message.text()}`);
 	});
@@ -101,7 +100,6 @@ function attachErrorCollectors(page) {
 			`request: ${request.url()} (${request.failure()?.errorText ?? "failed"})`,
 		);
 	});
-	return errors;
 }
 
 function validateEntries(sample) {
@@ -195,12 +193,13 @@ export async function collectSample({
 	allowLegacy = false,
 }) {
 	const context = await browser.createBrowserContext();
-	const page = await context.newPage();
-	const errors = attachErrorCollectors(page);
+	const errors = [];
 	let raw = null;
 	let legacyReadyObserved = null;
 	let legacyFullyVisibleObserved = null;
 	try {
+		const page = await context.newPage();
+		attachErrorCollectors(page, errors);
 		await configurePage(page, profile);
 		if (beforeNavigate) await beforeNavigate(page);
 		await page.goto(url, { waitUntil: "domcontentloaded", timeout });
@@ -430,9 +429,9 @@ export async function verifyFailureContract({ browser, url, profile }) {
 			await page.setRequestInterception(true);
 			page.on("request", (request) => {
 				if (new URL(request.url()).pathname === "/scene/machine-pen.webp") {
-					request.abort("failed");
+					void request.abort("failed").catch(() => {});
 				} else {
-					request.continue();
+					void request.continue().catch(() => {});
 				}
 			});
 		},
@@ -464,9 +463,11 @@ export async function verifySlowFontContract({ browser, url, profile }) {
 			await page.setRequestInterception(true);
 			page.on("request", (request) => {
 				if (new URL(request.url()).pathname.startsWith("/fonts/")) {
-					setTimeout(() => request.continue(), 3_000);
+					setTimeout(() => {
+						void request.continue().catch(() => {});
+					}, 3_000);
 				} else {
-					request.continue();
+					void request.continue().catch(() => {});
 				}
 			});
 		},
@@ -498,6 +499,10 @@ export async function runBenchmark({
 	verifyContractTarget = null,
 	log = console.log,
 }) {
+	const warmupProfile = profiles.desktop ?? Object.values(profiles)[0];
+	if (!warmupProfile)
+		throw new Error("at least one performance profile is required");
+	const contractProfile = profiles.mobile ?? warmupProfile;
 	const browser = await puppeteer.launch({
 		executablePath,
 		headless: "shell",
@@ -535,7 +540,7 @@ export async function runBenchmark({
 			const warm = await collectWithRetry({
 				browser,
 				url: target.url,
-				profile: { ...profiles.desktop, runs: 1 },
+				profile: { ...warmupProfile, runs: 1 },
 				sampleNumber: "warm-up",
 				allowLegacy: target.allowLegacy ?? false,
 			});
@@ -563,13 +568,13 @@ export async function runBenchmark({
 			await verifyFailureContract({
 				browser,
 				url: target.url,
-				profile: profiles.mobile,
+				profile: contractProfile,
 			});
 			log(`verifying slow-font contract for ${target.name}`);
 			await verifySlowFontContract({
 				browser,
 				url: target.url,
-				profile: profiles.mobile,
+				profile: contractProfile,
 			});
 		}
 

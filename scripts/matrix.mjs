@@ -123,6 +123,7 @@ for (const v of VARIANTS) {
 		...a.errors,
 		...b.errors,
 		...r1.errors,
+		...r2.errors,
 		...acc.errors,
 		...off.errors,
 		...mob.errors,

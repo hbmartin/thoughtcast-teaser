@@ -5,11 +5,9 @@ import { ensurePinnedChrome, runBenchmark } from "./benchmark.mjs";
 import { PERFORMANCE_PROFILES } from "./config.mjs";
 import {
 	argumentValue,
-	getFreePort,
 	run,
-	startServer,
+	startReadyServer,
 	stopServer,
-	waitForServer,
 } from "./process.mjs";
 import {
 	compareResults,
@@ -64,12 +62,14 @@ const workingTreeDirty = Boolean(
 		})
 	).stdout,
 );
-const port = Number(argumentValue(args, "port")) || (await getFreePort());
-const url = `http://127.0.0.1:${port}/`;
-const server = startServer(repo, port);
+const requestedPort = Number(argumentValue(args, "port")) || null;
+const server = await startReadyServer(repo, {
+	port: requestedPort,
+	attempts: requestedPort ? 1 : 3,
+});
+const url = server.url;
 
 try {
-	await waitForServer(url);
 	const executablePath = await ensurePinnedChrome();
 	const targets = aa
 		? [
@@ -102,5 +102,5 @@ try {
 	console.log(`results: ${outDir}`);
 	if (!comparison.passed) process.exitCode = 1;
 } finally {
-	await stopServer(server);
+	await stopServer(server.child);
 }

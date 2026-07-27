@@ -2,7 +2,15 @@
 	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
 	"files": {
 		"ignoreUnknown": true,
-		"includes": ["src/**", "scripts/**", "*.ts", "*.mjs", "*.json", "*.jsonc"]
+		"includes": [
+			"src/**",
+			"scripts/**",
+			"worker/**",
+			"*.ts",
+			"*.mjs",
+			"*.json",
+			"*.jsonc"
+		]
 	},
 	"css": {
 		"parser": {

@@ -7,11 +7,9 @@ import { PERFORMANCE_PROFILES } from "./config.mjs";
 import { readAnchorResult } from "./notes.mjs";
 import {
 	argumentValue,
-	getFreePort,
 	run,
-	startServer,
+	startReadyServer,
 	stopServer,
-	waitForServer,
 } from "./process.mjs";
 import {
 	compareResults,
@@ -61,15 +59,14 @@ try {
 	await prepare(headDirectory);
 	if (baseDirectory) await prepare(baseDirectory);
 
-	const headPort = await getFreePort();
-	const basePort = baseDirectory ? await getFreePort() : null;
-	const headUrl = `http://127.0.0.1:${headPort}/`;
-	const baseUrl = basePort ? `http://127.0.0.1:${basePort}/` : null;
-	const headServer = startServer(headDirectory, headPort);
-	servers.push(headServer);
-	if (baseDirectory) servers.push(startServer(baseDirectory, basePort));
-	await waitForServer(headUrl);
-	if (baseUrl) await waitForServer(baseUrl);
+	const headServer = await startReadyServer(headDirectory);
+	servers.push(headServer.child);
+	const baseServer = baseDirectory
+		? await startReadyServer(baseDirectory)
+		: null;
+	if (baseServer) servers.push(baseServer.child);
+	const headUrl = headServer.url;
+	const baseUrl = baseServer?.url ?? null;
 
 	const targets = baseUrl
 		? [

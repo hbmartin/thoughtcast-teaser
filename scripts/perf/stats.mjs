@@ -1,5 +1,11 @@
 import { createHash } from "node:crypto";
-import { ANCHOR_THRESHOLD, GATED_METRICS, PR_THRESHOLD } from "./config.mjs";
+import {
+	ANCHOR_THRESHOLD,
+	BENCHMARK_SCHEMA_VERSION,
+	GATED_METRICS,
+	GATED_PROFILES,
+	PR_THRESHOLD,
+} from "./config.mjs";
 
 export function quantile(values, fraction) {
 	if (values.length === 0) return null;
@@ -152,76 +158,81 @@ export function compareResults({ base, head, anchor = null }) {
 	const failures = [];
 	const warnings = [];
 	const checks = [];
-	validateProfile(base, "mobile", failures);
-	validateProfile(base, "desktop", failures);
-	validateProfile(head, "mobile", failures);
-	validateProfile(head, "desktop", failures);
 
-	const baseFingerprint = base?.profiles?.mobile?.fingerprint;
-	const headFingerprint = head?.profiles?.mobile?.fingerprint;
-	if (
-		baseFingerprint &&
-		headFingerprint &&
-		baseFingerprint !== headFingerprint
-	) {
-		failures.push("base and head mobile profile fingerprints differ");
-	}
+	for (const profileName of GATED_PROFILES) {
+		validateProfile(base, profileName, failures);
+		validateProfile(head, profileName, failures);
 
-	for (const metric of GATED_METRICS) {
-		const baseValue = metricMedian(base, "mobile", metric);
-		const headValue = metricMedian(head, "mobile", metric);
-		const outcome = evaluateThreshold(baseValue, headValue, PR_THRESHOLD);
-		checks.push({
-			scope: "pull-request-base",
-			profile: "mobile",
-			metric,
-			base: baseValue,
-			head: headValue,
-			threshold: PR_THRESHOLD,
-			...outcome,
-		});
-		if (outcome.failed) {
-			failures.push(`mobile ${metric} exceeds the PR regression threshold`);
+		const baseFingerprint = base?.profiles?.[profileName]?.fingerprint;
+		const headFingerprint = head?.profiles?.[profileName]?.fingerprint;
+		if (
+			baseFingerprint &&
+			headFingerprint &&
+			baseFingerprint !== headFingerprint
+		) {
+			failures.push(`base and head ${profileName} profile fingerprints differ`);
 		}
-	}
 
-	if (anchor) {
-		const anchorFingerprint = anchor?.profiles?.mobile?.fingerprint;
-		if (anchorFingerprint !== headFingerprint) {
-			warnings.push(
-				"historical anchor profile is incompatible; anchor checks skipped",
-			);
-		} else {
-			for (const metric of GATED_METRICS) {
-				const anchorValue = metricMedian(anchor, "mobile", metric);
-				const headValue = metricMedian(head, "mobile", metric);
-				const outcome = evaluateThreshold(
-					anchorValue,
-					headValue,
-					ANCHOR_THRESHOLD,
+		for (const metric of GATED_METRICS) {
+			const baseValue = metricMedian(base, profileName, metric);
+			const headValue = metricMedian(head, profileName, metric);
+			const outcome = evaluateThreshold(baseValue, headValue, PR_THRESHOLD);
+			checks.push({
+				scope: "pull-request-base",
+				profile: profileName,
+				metric,
+				base: baseValue,
+				head: headValue,
+				threshold: PR_THRESHOLD,
+				...outcome,
+			});
+			if (outcome.failed) {
+				failures.push(
+					`${profileName} ${metric} exceeds the PR regression threshold`,
 				);
-				checks.push({
-					scope: "historical-anchor",
-					profile: "mobile",
-					metric,
-					base: anchorValue,
-					head: headValue,
-					threshold: ANCHOR_THRESHOLD,
-					...outcome,
-				});
-				if (outcome.failed) {
-					failures.push(
-						`mobile ${metric} exceeds the historical anchor threshold`,
-					);
-				}
 			}
 		}
-	} else {
+
+		if (!anchor) continue;
+		const anchorFingerprint = anchor?.profiles?.[profileName]?.fingerprint;
+		if (anchorFingerprint !== headFingerprint) {
+			warnings.push(
+				`${profileName} historical anchor profile is incompatible; anchor checks skipped`,
+			);
+			continue;
+		}
+
+		for (const metric of GATED_METRICS) {
+			const anchorValue = metricMedian(anchor, profileName, metric);
+			const headValue = metricMedian(head, profileName, metric);
+			const outcome = evaluateThreshold(
+				anchorValue,
+				headValue,
+				ANCHOR_THRESHOLD,
+			);
+			checks.push({
+				scope: "historical-anchor",
+				profile: profileName,
+				metric,
+				base: anchorValue,
+				head: headValue,
+				threshold: ANCHOR_THRESHOLD,
+				...outcome,
+			});
+			if (outcome.failed) {
+				failures.push(
+					`${profileName} ${metric} exceeds the historical anchor threshold`,
+				);
+			}
+		}
+	}
+
+	if (!anchor) {
 		warnings.push("no historical anchor is available; anchor checks skipped");
 	}
 
 	return {
-		schemaVersion: 1,
+		schemaVersion: BENCHMARK_SCHEMA_VERSION,
 		passed: failures.length === 0,
 		baseCommit: base?.commitSha ?? null,
 		headCommit: head?.commitSha ?? null,
@@ -279,6 +290,7 @@ export function renderResultMarkdown(result) {
 		"| --- | --- | ---: | ---: | ---: |",
 	];
 	for (const [profileName, profile] of Object.entries(result.profiles)) {
+		if (!profile.summary) continue;
 		for (const metric of [
 			"ttfb",
 			"domContentLoaded",

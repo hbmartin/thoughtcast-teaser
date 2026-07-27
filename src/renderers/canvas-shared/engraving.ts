@@ -13,7 +13,7 @@ export function creamAlpha(a: number): string {
 	return `rgba(${STROKE_CREAM.r}, ${STROKE_CREAM.g}, ${STROKE_CREAM.b}, ${a.toFixed(3)})`;
 }
 
-function smoothstep(e0: number, e1: number, x: number): number {
+export function smoothstep(e0: number, e1: number, x: number): number {
 	const t = Math.min(Math.max((x - e0) / (e1 - e0), 0), 1);
 	return t * t * (3 - 2 * t);
 }
