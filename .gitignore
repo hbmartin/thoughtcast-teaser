@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/.perf/
+/.perf-ci/
 
 # next.js
 /.next/
