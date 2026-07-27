@@ -4,3 +4,6 @@ allowBuilds:
   esbuild: false
   sharp: false
   workerd: false
+
+overrides:
+  '@types/node': '22'
