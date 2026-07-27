@@ -1,11 +1,6 @@
 import { INK_DARK, RIPPLE } from "~/lib/scene/constants";
-import { type TextAtlas, renderTextAtlas } from "~/lib/scene/text-layer";
-import type {
-	FrameState,
-	Quality,
-	Renderer,
-	SceneLayout,
-} from "~/lib/scene/types";
+import { renderTextAtlas, type TextAtlas } from "~/lib/scene/text-layer";
+import type { FrameState, Renderer, SceneLayout } from "~/lib/scene/types";
 
 /** Temporary stand-in while the real renderers are built: proves the host
  * lifecycle, layout solver, sims and text pipeline end to end. */

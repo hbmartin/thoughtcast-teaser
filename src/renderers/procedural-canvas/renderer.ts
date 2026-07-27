@@ -1,15 +1,9 @@
 import { loadImage } from "~/lib/scene/assets";
 import { ASSET_PATHS, INK_DARK, RIPPLE } from "~/lib/scene/constants";
 import { hash1 } from "~/lib/scene/prng";
-import { type TextAtlas, renderTextAtlas } from "~/lib/scene/text-layer";
-import type {
-	FrameState,
-	Quality,
-	Renderer,
-	SceneLayout,
-} from "~/lib/scene/types";
+import { renderTextAtlas, type TextAtlas } from "~/lib/scene/text-layer";
+import type { FrameState, Renderer, SceneLayout } from "~/lib/scene/types";
 import {
-	CREAM_CSS,
 	creamAlpha,
 	paintCenterSheen,
 	paintChartGrid,
@@ -17,8 +11,8 @@ import {
 	paintRingPlate,
 	paintVignette,
 } from "../canvas-shared/engraving";
-import { type Grain, createGrain } from "../canvas-shared/grain";
-import { type Layer, createLayer } from "../canvas-shared/layers";
+import { createGrain, type Grain } from "../canvas-shared/grain";
+import { createLayer, type Layer } from "../canvas-shared/layers";
 import { drawMachine, drawMovingParts } from "./machine";
 
 /** Source-space extent of the cached machine layer (px). */

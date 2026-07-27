@@ -1,49 +1,50 @@
 {
-  "name": "thoughtcast-teaser",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "build": "next build",
-    "dev": "next dev",
-    "start": "next start",
-    "lint": "next lint",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "prepare-assets": "node scripts/prepare-assets.mjs",
-    "snap": "node scripts/snap.mjs",
-    "typecheck": "tsc --noEmit",
-    "perf:load": "node scripts/perf/run-local.mjs",
-    "perf:aa": "node scripts/perf/run-local.mjs --aa",
-    "perf:compare": "node scripts/perf/compare-cli.mjs",
-    "perf:history": "node scripts/perf/history.mjs",
-    "perf:ci": "node scripts/perf/ci.mjs",
-    "test:perf": "node --test scripts/perf/*.test.mjs"
-  },
-  "dependencies": {
-    "@opennextjs/cloudflare": "^1.19.11",
-    "next": "15.5.18",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
-    "@fontsource/cormorant-garamond": "^5.3.0",
-    "@puppeteer/browsers": "3.0.6",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "22",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "prettier": "^3.5.3",
-    "puppeteer-core": "^25.3.0",
-    "sharp": "^0.35.3",
-    "tailwindcss": "^4",
-    "typescript": "^5",
-    "wrangler": "^4.100.0"
-  },
-  "engines": {
-    "node": ">=22.13.0"
-  },
-  "packageManager": "pnpm@11.17.0"
+	"name": "thoughtcast-teaser",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"build": "next build",
+		"dev": "next dev",
+		"start": "next start",
+		"lint": "biome check .",
+		"preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+		"deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+		"upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+		"cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+		"prepare-assets": "node scripts/prepare-assets.mjs",
+		"snap": "node scripts/snap.mjs",
+		"typecheck": "tsc --noEmit",
+		"perf:load": "node scripts/perf/run-local.mjs",
+		"perf:aa": "node scripts/perf/run-local.mjs --aa",
+		"perf:compare": "node scripts/perf/compare-cli.mjs",
+		"perf:history": "node scripts/perf/history.mjs",
+		"perf:ci": "node scripts/perf/ci.mjs",
+		"test:perf": "node --test scripts/perf/*.test.mjs"
+	},
+	"dependencies": {
+		"@opennextjs/cloudflare": "^1.20.2",
+		"next": "16.3.0-preview.9",
+		"react": "^19.2.8",
+		"react-dom": "^19.2.8"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.5.5",
+		"@cloudflare/workers-types": "^5.20260726.1",
+		"@fontsource/cormorant-garamond": "^5.3.0",
+		"@puppeteer/browsers": "3.0.6",
+		"@tailwindcss/postcss": "^4.3.3",
+		"@types/node": "22",
+		"@types/react": "^19.2.17",
+		"@types/react-dom": "^19.2.3",
+		"prettier": "^3.9.6",
+		"puppeteer-core": "^25.3.0",
+		"sharp": "^0.35.3",
+		"tailwindcss": "^4.3.3",
+		"typescript": "^7.0.2",
+		"wrangler": "^4.114.0"
+	},
+	"engines": {
+		"node": ">=22.13.0"
+	},
+	"packageManager": "pnpm@11.17.0"
 }

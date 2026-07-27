@@ -10,9 +10,9 @@ import type {
 	SceneLayout,
 } from "~/lib/scene/types";
 import {
-	type GlContext,
 	createDataTexture,
 	createGlContext,
+	type GlContext,
 	uploadTexture,
 } from "../webgl-shared/gl";
 import { FRAGMENT_SRC, VERTEX_SRC } from "./shaders";

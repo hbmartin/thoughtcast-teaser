@@ -1,6 +1,6 @@
 import { INK_DARK, RIPPLE } from "~/lib/scene/constants";
 import { hash1, hash2 } from "~/lib/scene/prng";
-import { type TextAtlas, renderTextAtlas } from "~/lib/scene/text-layer";
+import { renderTextAtlas, type TextAtlas } from "~/lib/scene/text-layer";
 import type {
 	DropPhase,
 	FrameState,
@@ -17,8 +17,8 @@ import {
 	paintRingPlate,
 	paintVignette,
 } from "../canvas-shared/engraving";
-import { type Grain, createGrain } from "../canvas-shared/grain";
-import { type Layer, createLayer } from "../canvas-shared/layers";
+import { createGrain, type Grain } from "../canvas-shared/grain";
+import { createLayer, type Layer } from "../canvas-shared/layers";
 import { loadMaskedMachine } from "../hybrid-shared/masked-machine";
 
 /** Canvas 2D twin of the flagship hybrid-webgl scene, leaning into Canvas

@@ -9,9 +9,9 @@ import type {
 } from "~/lib/scene/types";
 import { loadMaskedMachine } from "../hybrid-shared/masked-machine";
 import {
-	type GlContext,
 	createDataTexture,
 	createGlContext,
+	type GlContext,
 	uploadTexture,
 } from "../webgl-shared/gl";
 import { FRAGMENT_SRC, VERTEX_SRC } from "./shaders";

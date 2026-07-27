@@ -3,10 +3,7 @@
 	"main": ".open-next/worker.js",
 	"name": "thoughtcast-teaser",
 	"compatibility_date": "2026-06-13",
-	"compatibility_flags": [
-		"nodejs_compat",
-		"global_fetch_strictly_public"
-	],
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"minify": true,
 	"assets": {
 		"directory": ".open-next/assets",
