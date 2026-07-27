@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useState } from "react";
 import { ASSET_PATHS } from "~/lib/scene/constants";
 import {
@@ -51,7 +49,6 @@ export default function VariantScene({ variant }: { variant: VariantId }) {
 			) : (
 				<main className="fixed inset-0 bg-[#0a0a0a]">
 					{moduleFailed && (
-						// biome-ignore lint/performance/noImgElement: The fallback must bypass image optimization if module loading fails.
 						<img
 							src={ASSET_PATHS.plateFull}
 							alt={ARIA_LABEL}

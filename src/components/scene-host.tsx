@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
 import { createClock } from "~/lib/scene/clock";
 import { ASSET_PATHS, CHART, SOURCE } from "~/lib/scene/constants";
@@ -304,14 +302,11 @@ export default function SceneHost({
 	return (
 		<main className="fixed inset-0 bg-[#0a0a0a]">
 			{sceneState === "failed" && (
-				<>
-					{/* biome-ignore lint/performance/noImgElement: The fallback must bypass image optimization if rendering fails. */}
-					<img
-						src={ASSET_PATHS.plateFull}
-						alt={ARIA_LABEL}
-						className="absolute inset-0 h-full w-full object-contain"
-					/>
-				</>
+				<img
+					src={ASSET_PATHS.plateFull}
+					alt={ARIA_LABEL}
+					className="absolute inset-0 h-full w-full object-contain"
+				/>
 			)}
 			<canvas
 				ref={canvasRef}
