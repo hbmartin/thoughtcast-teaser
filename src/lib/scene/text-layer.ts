@@ -2,7 +2,7 @@ import { COMPOSITION, COPY, FONT_FAMILY } from "./constants";
 import { hash1 } from "./prng";
 
 /** The engraved text atlas: "ThoughtCast" (title band) stacked above the
- * caption ("SEPTEMBER 2026"). Canvas renderers drawImage the bands; WebGL
+ * caption ("OCTOBER 2026"). Canvas renderers drawImage the bands; WebGL
  * renderers upload the atlas as one texture. All sizes derive from the
  * column scale so text tracks the layout. */
 
