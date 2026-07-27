@@ -98,7 +98,6 @@ export const ACCENTS = {
 /** Copy. */
 export const COPY = {
 	title: "ThoughtCast",
-	tagline: "Thoughts, transmitted.",
 	date: "SEPTEMBER 2026",
 } as const;
 

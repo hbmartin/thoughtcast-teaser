@@ -59,6 +59,10 @@ export interface Crest {
 	strength: number;
 	/** 0..1 remaining life */
 	life: number;
+	/** travel rate, r units per second (per-crest variety) */
+	speed: number;
+	/** alternates per spawn; picks gold vs teal in the mixed accent */
+	tint: 0 | 1;
 }
 
 export interface SignalState {
@@ -72,8 +76,12 @@ export interface SignalState {
 }
 
 export interface AccentState {
-	/** resolved rgb 0..1 */
+	/** resolved rgb 0..1 (gold in the mixed mode) */
 	rgb: [number, number, number];
+	/** second tone (teal), used by mixed-aware renderers */
+	rgb2: [number, number, number];
+	/** mixed mode: crests alternate rgb/rgb2, chart goes two-tone */
+	mixed: boolean;
 	/** 0 = mono, 1 = fully tinted */
 	amount: number;
 }
@@ -84,8 +92,8 @@ export interface Settings {
 	shimmer: boolean;
 	parts: boolean;
 	parallax: boolean;
-	/** 0 mono, 1 gold, 2 teal */
-	accent: 0 | 1 | 2;
+	/** 0 mono, 1 gold, 2 teal, 3 mixed gold+teal */
+	accent: 0 | 1 | 2 | 3;
 }
 
 export interface PointerState {

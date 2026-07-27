@@ -15,7 +15,12 @@ export function createAccentResolver(): {
 	state: AccentState;
 	update(setting: Settings["accent"], dt: number): void;
 } {
-	const state: AccentState = { rgb: [...GOLD], amount: 0 };
+	const state: AccentState = {
+		rgb: [...GOLD],
+		rgb2: [...TEAL],
+		mixed: false,
+		amount: 0,
+	};
 	let shown: Settings["accent"] = 0;
 
 	return {
@@ -32,10 +37,13 @@ export function createAccentResolver(): {
 				state.amount = Math.min(1, state.amount + fade);
 			}
 			if (shown !== 0) {
-				const target = shown === 1 ? GOLD : TEAL;
+				// mixed keeps gold as the primary; mixed-aware renderers pull
+				// teal from rgb2, everything else stays single-tone gold
+				const target = shown === 2 ? TEAL : GOLD;
 				state.rgb[0] = target[0];
 				state.rgb[1] = target[1];
 				state.rgb[2] = target[2];
+				state.mixed = shown === 3;
 			}
 		},
 	};

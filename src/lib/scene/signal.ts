@@ -47,8 +47,8 @@ export function createSignal(): {
 
 				// Slow evolution: noise field sampled with time as domain shift.
 				const texture =
-					0.72 + 0.28 * vnoise1(u * 90 + t * 0.35 + hash1(i) * 3.0);
-				const breathe = 1 + 0.08 * Math.sin(t * 0.9 + hash1(i * 3.7) * 6.28);
+					0.72 + 0.28 * vnoise1(u * 90 + t * 0.16 + hash1(i) * 3.0);
+				const breathe = 1 + 0.05 * Math.sin(t * 0.5 + hash1(i * 3.7) * 6.28);
 
 				let lift = 0;
 				if (p.pointerU !== null) {
@@ -58,8 +58,8 @@ export function createSignal(): {
 				state.bars[i] = env * texture * breathe * (1 + 0.25 * lift);
 
 				// Graph line: two octaves, scrolling through a fixed noise field.
-				const y1 = vnoise1(u * 14 + t * 0.05) * 2 - 1;
-				const y2 = vnoise1(u * 47 + t * 0.11 + 13.7) * 2 - 1;
+				const y1 = vnoise1(u * 14 + t * 0.028) * 2 - 1;
+				const y2 = vnoise1(u * 47 + t * 0.06 + 13.7) * 2 - 1;
 				state.line[i] = y1 * 0.62 + y2 * 0.38;
 			}
 		},

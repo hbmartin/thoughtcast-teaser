@@ -33,12 +33,22 @@ export function createInk(onImpact: (strength: number) => void): {
 	let cycleStart = 0;
 	let impactFired = false;
 	let flashAt = Number.NEGATIVE_INFINITY;
+	let lastT = Number.NEGATIVE_INFINITY;
 
 	const period = (i: number) => 6.5 + 1.5 * hash1(i + 7.13);
 
 	return {
 		state,
 		update(t) {
+			// time ran backwards (reduced-motion replay restart): reset so every
+			// replay of the same window fires the same impacts
+			if (t < lastT) {
+				cycleIndex = 0;
+				cycleStart = 0;
+				impactFired = false;
+				flashAt = Number.NEGATIVE_INFINITY;
+			}
+			lastT = t;
 			while (t - cycleStart >= period(cycleIndex)) {
 				cycleStart += period(cycleIndex);
 				cycleIndex++;

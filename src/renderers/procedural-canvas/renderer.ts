@@ -89,7 +89,12 @@ export function createRenderer(): Renderer {
 				const [ar, ag, ab] = state.accent.rgb;
 				ctx.globalAlpha = Math.min(0.1 * amt * s, 0.2);
 				ctx.fillStyle = `rgb(${Math.round(ar * 255)}, ${Math.round(ag * 255)}, ${Math.round(ab * 255)})`;
-				ctx.fillRect(cx - rOut, cy - rOut * squash, rOut * 2, rOut * squash * 2);
+				ctx.fillRect(
+					cx - rOut,
+					cy - rOut * squash,
+					rOut * 2,
+					rOut * squash * 2,
+				);
 			}
 			ctx.restore();
 		}

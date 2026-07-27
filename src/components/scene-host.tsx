@@ -82,7 +82,7 @@ export default function SceneHost({
 			pointer.update();
 			accent.update(settingsRef.current.accent, dt);
 			ink.update(t);
-			ripples.update(dt);
+			ripples.update(dt, t);
 			const centerU = layout.rippleCenter.x / layout.width;
 			const clusterScale = (SOURCE.width * layout.scale) / layout.width;
 			signal.update(t, {
