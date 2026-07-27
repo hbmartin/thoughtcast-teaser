@@ -9,7 +9,7 @@ import {
 import type { Settings, VariantId } from "~/lib/scene/types";
 import { variantById } from "~/lib/scene/variants";
 
-const ACCENT_LABELS = ["Mono", "Gold", "Teal"] as const;
+const ACCENT_LABELS = ["Mono", "Gold", "Teal", "Mixed"] as const;
 
 function ToggleRow({
 	label,
@@ -89,7 +89,7 @@ export default function ControlsPanel({ variant }: { variant: VariantId }) {
 						type="button"
 						onClick={() =>
 							setSettings({
-								accent: ((settings.accent + 1) % 3) as Settings["accent"],
+								accent: ((settings.accent + 1) % 4) as Settings["accent"],
 							})
 						}
 						className="flex w-full items-center justify-between gap-6 py-1 text-left tracking-[0.18em] uppercase text-[11px] text-[#d6d0c2]/80 hover:text-[#d6d0c2]"

@@ -124,8 +124,8 @@ export function paintRingPlate(
 	let n = RIPPLE.ringCount - 3;
 	const rimSpacing = (maxR * dpr) / n;
 	n = Math.round(n * Math.min(Math.max(rimSpacing / 6, 0.35), 1));
-	// rings continue past maxR, fading out toward ~1.6x like the flagship
-	const iMax = Math.round(n * 1.55 ** 0.85);
+	// rings continue past maxR, dissolving gently out toward ~1.9x
+	const iMax = Math.round(n * 1.85 ** 0.85);
 
 	ctx.save();
 	ctx.lineJoin = "round";
@@ -136,10 +136,10 @@ export function paintRingPlate(
 		const spacing = Math.max(r - prevR, 0.75);
 		prevR = r;
 		const rr = r / maxR;
-		const rim = 1 - smoothstep(1.0, 1.7, rr);
-		const fade = Math.exp(-1.25 * rr) * rim;
+		const rim = 1 - smoothstep(0.95, 1.95, rr);
+		const fade = Math.exp(-0.95 * rr) * rim;
 		const alpha = Math.min(0.52 * fade * (0.75 + 0.5 * hash1(i * 2.3)), 0.75);
-		if (alpha < 0.012) continue;
+		if (alpha < 0.006) continue;
 		const segments = low ? 72 : 72 + Math.round(48 * Math.min(i / n, 1.5));
 
 		// stroke width tracks the local ring period like the flagship's line
@@ -173,7 +173,8 @@ export function paintRingPlate(
 	ctx.restore();
 }
 
-/** Faint square grid across the chart band, fading at the band edges. */
+/** Faint square grid across the chart band, brightest at the baseline and
+ * dissolving vertically toward the band edges. */
 export function paintChartGrid(
 	ctx: CanvasRenderingContext2D,
 	layout: SceneLayout,
@@ -181,10 +182,11 @@ export function paintChartGrid(
 	const { top, bottom, baseline, gridPitch } = layout.chart;
 	const y0 = top - 8;
 	const y1 = bottom + 8;
+	const baseK = Math.min(Math.max((baseline - y0) / (y1 - y0), 0.1), 0.9);
 	const grad = ctx.createLinearGradient(0, y0, 0, y1);
 	grad.addColorStop(0, creamAlpha(0));
-	grad.addColorStop(0.09, creamAlpha(0.1));
-	grad.addColorStop(0.91, creamAlpha(0.1));
+	grad.addColorStop(baseK * 0.5, creamAlpha(0.035));
+	grad.addColorStop(baseK, creamAlpha(0.09));
 	grad.addColorStop(1, creamAlpha(0));
 	ctx.save();
 	ctx.strokeStyle = grad;

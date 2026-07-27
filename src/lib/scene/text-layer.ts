@@ -2,9 +2,9 @@ import { COMPOSITION, COPY, FONT_FAMILY } from "./constants";
 import { hash1 } from "./prng";
 
 /** The engraved text atlas: "ThoughtCast" (title band) stacked above the
- * caption ("Thoughts, transmitted." + "SEPTEMBER 2026"). Canvas renderers
- * drawImage the bands; WebGL renderers upload the atlas as one texture.
- * All sizes derive from the column scale so text tracks the layout. */
+ * caption ("SEPTEMBER 2026"). Canvas renderers drawImage the bands; WebGL
+ * renderers upload the atlas as one texture. All sizes derive from the
+ * column scale so text tracks the layout. */
 
 export interface TextAtlas {
 	canvas: HTMLCanvasElement;
@@ -80,25 +80,14 @@ export function renderTextAtlas(
 	ctx.font = `500 ${titleSize}px ${family}`;
 	drawTracked(ctx, COPY.title, w / 2, titleH * 0.78, titleSize * 0.14, 1.7);
 
-	// Caption: italic tagline over the letterspaced date.
-	const tagSize = 44 * k;
-	ctx.font = `italic 400 ${tagSize}px ${family}`;
-	drawTracked(
-		ctx,
-		COPY.tagline,
-		w / 2,
-		titleH + captionH * 0.42,
-		tagSize * 0.06,
-		5.1,
-	);
-
-	const dateSize = 30 * k;
+	// Caption: the letterspaced date alone, optically centered in the band.
+	const dateSize = 48 * k;
 	ctx.font = `500 ${dateSize}px ${family}`;
 	drawTracked(
 		ctx,
 		COPY.date,
 		w / 2,
-		titleH + captionH * 0.85,
+		titleH + captionH * 0.62,
 		dateSize * 0.3,
 		9.4,
 	);

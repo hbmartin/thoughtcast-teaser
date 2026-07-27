@@ -13,7 +13,13 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "prepare-assets": "node scripts/prepare-assets.mjs",
     "snap": "node scripts/snap.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "perf:load": "node scripts/perf/run-local.mjs",
+    "perf:aa": "node scripts/perf/run-local.mjs --aa",
+    "perf:compare": "node scripts/perf/compare-cli.mjs",
+    "perf:history": "node scripts/perf/history.mjs",
+    "perf:ci": "node scripts/perf/ci.mjs",
+    "test:perf": "node --test scripts/perf/*.test.mjs"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.19.11",
@@ -24,6 +30,7 @@
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
     "@fontsource/cormorant-garamond": "^5.3.0",
+    "@puppeteer/browsers": "3.0.6",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -35,5 +42,8 @@
     "typescript": "^5",
     "wrangler": "^4.100.0"
   },
-  "packageManager": "pnpm@10.10.0"
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "packageManager": "pnpm@11.17.0"
 }

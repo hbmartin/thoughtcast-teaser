@@ -24,7 +24,9 @@ const browser = await puppeteer.launch({
 // warm up the GPU process — the first page after launch renders black
 {
 	const warm = await browser.newPage();
-	await warm.goto(`${BASE}/v/${VARIANTS[0]}`, { waitUntil: "networkidle0" }).catch(() => {});
+	await warm
+		.goto(`${BASE}/v/${VARIANTS[0]}`, { waitUntil: "networkidle0" })
+		.catch(() => {});
 	await new Promise((r) => setTimeout(r, 1500));
 	await warm.close();
 }
@@ -47,7 +49,10 @@ const diff = async (a, b) => {
 	return d / n;
 };
 
-async function capture(url, { w = 1440, h = 900, settle = 3500, reduced = false, name }) {
+async function capture(
+	url,
+	{ w = 1440, h = 900, settle = 3500, reduced = false, name },
+) {
 	for (let attempt = 1; attempt <= 5; attempt++) {
 		const page = await browser.newPage();
 		try {
@@ -68,7 +73,9 @@ async function capture(url, { w = 1440, h = 900, settle = 3500, reduced = false,
 			const buf = await page.screenshot();
 			const m = await mean(buf);
 			if (m < 6 && attempt < 5) {
-				console.error(`  retry ${name}: attempt ${attempt} mean ${m.toFixed(1)}`);
+				console.error(
+					`  retry ${name}: attempt ${attempt} mean ${m.toFixed(1)}`,
+				);
 				await new Promise((r) => setTimeout(r, 800));
 				continue;
 			}
@@ -87,16 +94,39 @@ for (const v of VARIANTS) {
 	const a = await capture(url, { settle: 5000, name: `${v}-default` });
 	const b = await capture(url, { settle: 8500, name: `${v}-anim2` });
 	const animDiff = a.buf && b.buf ? await diff(a.buf, b.buf) : -1;
-	const r1 = await capture(url, { settle: 2500, reduced: true, name: `${v}-reduced` });
-	const r2 = await capture(url, { settle: 5000, reduced: true, name: `${v}-reduced2` });
+	const r1 = await capture(url, {
+		settle: 2500,
+		reduced: true,
+		name: `${v}-reduced`,
+	});
+	const r2 = await capture(url, {
+		settle: 5000,
+		reduced: true,
+		name: `${v}-reduced2`,
+	});
 	const reducedDiff = r1.buf && r2.buf ? await diff(r1.buf, r2.buf) : -1;
-	const acc = await capture(`${url}?accent=1`, { settle: 5500, name: `${v}-accent` });
+	const acc = await capture(`${url}?accent=1`, {
+		settle: 5500,
+		name: `${v}-accent`,
+	});
 	const off = await capture(`${url}?float=0&shimmer=0&parallax=0&parts=0`, {
 		settle: 3500,
 		name: `${v}-off`,
 	});
-	const mob = await capture(url, { w: 390, h: 844, settle: 3500, name: `${v}-mobile` });
-	const errors = [...a.errors, ...b.errors, ...r1.errors, ...acc.errors, ...off.errors, ...mob.errors];
+	const mob = await capture(url, {
+		w: 390,
+		h: 844,
+		settle: 3500,
+		name: `${v}-mobile`,
+	});
+	const errors = [
+		...a.errors,
+		...b.errors,
+		...r1.errors,
+		...acc.errors,
+		...off.errors,
+		...mob.errors,
+	];
 	results.push({
 		variant: v,
 		renders: a.mean > 6,
@@ -116,6 +146,14 @@ await browser.close();
 
 const failed = results.filter(
 	(r) =>
-		!r.renders || !r.animates || !r.frozen || !r.accentOk || !r.togglesOffOk || !r.mobileOk || r.pageErrors.length,
+		!r.renders ||
+		!r.animates ||
+		!r.frozen ||
+		!r.accentOk ||
+		!r.togglesOffOk ||
+		!r.mobileOk ||
+		r.pageErrors.length,
 );
-console.log(failed.length === 0 ? "MATRIX PASS" : `MATRIX FAIL (${failed.length})`);
+console.log(
+	failed.length === 0 ? "MATRIX PASS" : `MATRIX FAIL (${failed.length})`,
+);

@@ -43,6 +43,22 @@ function mix(a: number, b: number, k: number): number {
 	return a + (b - a) * k;
 }
 
+function smoothstep(e0: number, e1: number, x: number): number {
+	const t = Math.min(Math.max((x - e0) / (e1 - e0), 0), 1);
+	return t * t * (3 - 2 * t);
+}
+
+function mixRgb(a: Rgb, b: Rgb, k: number): Rgb {
+	return [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
+}
+
+/** Time-interpolated hash: eases between consecutive ticks of a slow clock so
+ * pen wander drifts continuously instead of popping at each re-roll. */
+function driftHash(i: number, tf: number): number {
+	const t0 = Math.floor(tf);
+	return mix(hash2(i, t0), hash2(i, t0 + 1), smoothstep(0, 1, tf - t0));
+}
+
 function mixCss(a: Rgb, b: Rgb, k: number, alpha = 1): string {
 	const r = Math.round(mix(a[0], b[0], k) * 255);
 	const g = Math.round(mix(a[1], b[1], k) * 255);
@@ -184,8 +200,9 @@ export function createRenderer(): Renderer {
 		ctx.restore();
 	};
 
-	/** Waveform bars, double-struck graph line and dot markers. All jitter is
-	 * quantized to ~8 Hz so the pen shakes instead of crawling. */
+	/** Waveform bars, double-struck graph line and dot markers. Pen jitter is
+	 * a slow interpolated drift (no stepped re-rolls), and passing ripple
+	 * crests shimmer through the bars at their radius, like the ring plate. */
 	const drawChart = (
 		ctx: CanvasRenderingContext2D,
 		state: FrameState,
@@ -198,11 +215,36 @@ export function createRenderer(): Renderer {
 		const { bars, line, lift, samples } = state.signal;
 		const amt = state.accent.amount;
 		const accent = state.accent.rgb;
-		const tq = Math.floor(state.t * 8);
+		// mixed accent two-tone: teal waveform bars, gold line head + dots
+		const barTone = state.accent.mixed ? state.accent.rgb2 : accent;
+		const tf = state.t * 3;
 		const amp = (baseline - top) * 0.52;
 		const barPitch = Math.max(9, layout.chart.gridPitch * 0.14);
 		const barW = barPitch * 0.66;
 		const tint = amt > 0.01;
+
+		// crest glow at horizontal offset x from the ripple center — the same
+		// traveling wave that re-lights the ring plate sweeps the waveform:
+		// returns [strength, teal share] so mixed mode follows each crest's tone
+		const maxR = RIPPLE.maxRadius * layout.scale;
+		const rcx = layout.rippleCenter.x;
+		const shimmerAt = (x: number): [number, number] => {
+			const dx = Math.abs(x - rcx);
+			if (dx > maxR * 1.15) return [0, 0];
+			let sg = 0;
+			let st = 0;
+			for (const c of state.crests) {
+				const sf =
+					c.strength * (0.35 + 0.65 * c.life) * smoothstep(1.0, 0.82, c.r);
+				if (sf < 0.02) continue;
+				const d = (dx - c.r * maxR) / (0.07 * maxR);
+				const g = sf * Math.exp(-d * d);
+				if (c.tint === 1) st += g;
+				else sg += g;
+			}
+			const s = Math.min(sg + st, 1.5);
+			return [s, s > 0.001 ? st / (sg + st) : 0];
+		};
 
 		ctx.save();
 		ctx.translate(parX, parY);
@@ -210,9 +252,9 @@ export function createRenderer(): Renderer {
 		ctx.rect(0, top - 8, width, bottom - top + 16);
 		ctx.clip();
 
-		// waveform bars — batched into one fill when mono
+		// waveform bars — quiet mono bars batch into one fill; tinted or
+		// crest-lit bars draw individually with their own alpha and tone
 		const nBars = Math.ceil(width / barPitch);
-		ctx.globalAlpha = 0.4;
 		if (!tint) {
 			ctx.fillStyle = CREAM_CSS;
 			ctx.beginPath();
@@ -222,19 +264,35 @@ export function createRenderer(): Renderer {
 			const si = Math.min(samples - 1, Math.floor((bc / width) * samples));
 			const v = bars[si];
 			if (v < 0.02) continue;
-			const h = Math.max(0, v * amp + (hash2(b * 1.31, tq) - 0.5) * 2.2);
-			const bx = bc - barW / 2 + (hash2(b * 2.17, tq + 41) - 0.5) * 0.6;
-			if (tint) {
-				const k = Math.min(1, Math.max(0, lift[si] * 1.4 + v * 0.7)) * amt;
-				ctx.fillStyle = mixCss(CREAM01, accent, k);
-				ctx.fillRect(bx, baseline - h, barW, h);
-				ctx.fillRect(bx, baseline, barW, h * 0.72);
-			} else {
+			const h = Math.max(0, v * amp + (driftHash(b * 1.31, tf) - 0.5) * 1.4);
+			const bx = bc - barW / 2 + (driftHash(b * 2.17, tf + 41) - 0.5) * 0.4;
+			const [sh, tealK] = shimmerAt(bc);
+			if (!tint && sh < 0.02) {
 				ctx.rect(bx, baseline - h, barW, h);
 				ctx.rect(bx, baseline, barW, h * 0.72);
+				continue;
 			}
+			let col: Rgb = CREAM01;
+			if (tint) {
+				const k = Math.min(1, Math.max(0, lift[si] * 1.4 + v * 0.7)) * amt;
+				col = mixRgb(CREAM01, barTone, k);
+				if (sh > 0.02) {
+					const crestTone = state.accent.mixed
+						? mixRgb(accent, state.accent.rgb2, tealK)
+						: accent;
+					col = mixRgb(col, crestTone, Math.min(0.55 * sh, 0.7) * amt);
+				}
+			}
+			ctx.globalAlpha = Math.min(0.4 + 0.28 * sh, 0.78);
+			ctx.fillStyle = mixCss(col, col, 0);
+			ctx.fillRect(bx, baseline - h, barW, h);
+			ctx.fillRect(bx, baseline, barW, h * 0.72);
 		}
-		if (!tint) ctx.fill();
+		if (!tint) {
+			ctx.globalAlpha = 0.4;
+			ctx.fillStyle = CREAM_CSS;
+			ctx.fill();
+		}
 		ctx.globalAlpha = 1;
 
 		// graph line — jittered polyline with the double-strike flourish
@@ -247,7 +305,7 @@ export function createRenderer(): Renderer {
 		for (let i = 0; i < samples; i++) {
 			lineXs[i] = ((i + 0.5) / samples) * width;
 			lineYs[i] =
-				lineMid - line[i] * lineAmp + (hash2(i * 0.77, tq) - 0.5) * 1.4;
+				lineMid - line[i] * lineAmp + (driftHash(i * 0.77, tf) - 0.5) * 0.9;
 		}
 		const trace = (from: number, to: number) => {
 			ctx.beginPath();
@@ -269,7 +327,7 @@ export function createRenderer(): Renderer {
 		ctx.restore();
 
 		// traveling head highlight
-		const headU = state.t * 0.045 - Math.floor(state.t * 0.045);
+		const headU = state.t * 0.028 - Math.floor(state.t * 0.028);
 		const hx = headU * width;
 		const hw = width * 0.055;
 		const i0 = Math.max(0, Math.floor(((hx - hw) / width) * samples));
@@ -285,31 +343,34 @@ export function createRenderer(): Renderer {
 			ctx.stroke();
 		}
 
-		// dot markers riding the jittered line
+		// dot markers riding the jittered line — quiet mono dots batch into a
+		// Path2D (immune to the beginPath calls of individually drawn ones)
 		const mPitch = barPitch * 3;
 		const nDots = Math.ceil(width / mPitch);
-		if (!tint) {
-			ctx.fillStyle = CREAM_CSS;
-			ctx.globalAlpha = 0.7;
-			ctx.beginPath();
-		}
+		const dotBatch = tint ? null : new Path2D();
 		for (let m = 0; m < nDots; m++) {
 			const mx = (m + 0.5) * mPitch;
 			const si = Math.min(samples - 1, Math.floor((mx / width) * samples));
 			const y = lineYs[si];
-			if (tint) {
-				const head = Math.exp(-(((mx - hx) / (hw * 0.6)) ** 2));
-				ctx.fillStyle = mixCss(CREAM01, accent, amt * head);
-				ctx.globalAlpha = 0.7;
-				ctx.beginPath();
-				ctx.arc(mx, y, 2.2, 0, Math.PI * 2);
-				ctx.fill();
-			} else {
-				ctx.moveTo(mx + 2.2, y);
-				ctx.arc(mx, y, 2.2, 0, Math.PI * 2);
+			// crest sparkle on the dots at ~40% of the bar strength
+			const ds = shimmerAt(mx)[0] * 0.4;
+			if (dotBatch && ds < 0.02) {
+				dotBatch.moveTo(mx + 2.2, y);
+				dotBatch.arc(mx, y, 2.2, 0, Math.PI * 2);
+				continue;
 			}
+			const head = tint ? Math.exp(-(((mx - hx) / (hw * 0.6)) ** 2)) : 0;
+			ctx.fillStyle = mixCss(CREAM01, accent, amt * head);
+			ctx.globalAlpha = Math.min(0.7 + 0.45 * ds, 0.92);
+			ctx.beginPath();
+			ctx.arc(mx, y, 2.2, 0, Math.PI * 2);
+			ctx.fill();
 		}
-		if (!tint) ctx.fill();
+		if (dotBatch) {
+			ctx.globalAlpha = 0.7;
+			ctx.fillStyle = CREAM_CSS;
+			ctx.fill(dotBatch);
+		}
 		ctx.restore();
 	};
 
@@ -361,7 +422,9 @@ export function createRenderer(): Renderer {
 			const ccx = layout.rippleCenter.x + bx;
 			const ccy = layout.rippleCenter.y + by;
 			for (const c of state.crests) {
-				const sf = c.strength * (0.35 + 0.65 * c.life);
+				// dissolve toward the rim instead of popping out at max radius
+				const sf =
+					c.strength * (0.35 + 0.65 * c.life) * smoothstep(1.0, 0.82, c.r);
 				if (sf < 0.02) continue;
 				const r = c.r * maxR;
 				const halfW = 0.06 * maxR;
@@ -376,8 +439,13 @@ export function createRenderer(): Renderer {
 				ctx.globalAlpha = Math.min(0.35 * sf, 0.65);
 				ctx.drawImage(base.canvas, bx, by, layout.width, layout.height);
 				if (state.accent.amount > 0.01) {
+					// mixed accent: successive crests alternate gold / teal
+					const tone =
+						state.accent.mixed && c.tint === 1
+							? state.accent.rgb2
+							: state.accent.rgb;
 					ctx.globalAlpha = 0.1 * state.accent.amount * Math.min(sf, 1.8);
-					ctx.fillStyle = mixCss(state.accent.rgb, state.accent.rgb, 0);
+					ctx.fillStyle = mixCss(tone, tone, 0);
 					const ry = rOut * RIPPLE.squash;
 					ctx.fillRect(ccx - rOut, ccy - ry, rOut * 2, ry * 2);
 				}

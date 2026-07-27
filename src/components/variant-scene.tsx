@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {
+	markSceneOnce,
+	measureSceneOnce,
+	SCENE_MARKS,
+	SCENE_MEASURES,
+} from "~/lib/scene/performance";
 import type { RendererFactory, VariantId } from "~/lib/scene/types";
 import { rendererModule } from "~/renderers/registry";
 import ControlsPanel from "./controls-panel";
@@ -11,9 +17,25 @@ export default function VariantScene({ variant }: { variant: VariantId }) {
 
 	useEffect(() => {
 		let cancelled = false;
-		rendererModule(variant)().then((mod) => {
-			if (!cancelled) setFactory(() => mod.createRenderer);
-		});
+		markSceneOnce(SCENE_MARKS.rendererModuleStart, { variant });
+		rendererModule(variant)()
+			.then((mod) => {
+				if (!cancelled) {
+					markSceneOnce(SCENE_MARKS.rendererModuleEnd, { variant });
+					measureSceneOnce(
+						SCENE_MEASURES.rendererModule,
+						SCENE_MARKS.rendererModuleStart,
+						SCENE_MARKS.rendererModuleEnd,
+					);
+					setFactory(() => mod.createRenderer);
+				}
+			})
+			.catch((error: unknown) => {
+				if (!cancelled) {
+					markSceneOnce(SCENE_MARKS.rendererModuleFailed, { variant });
+					console.error("renderer module failed:", error);
+				}
+			});
 		return () => {
 			cancelled = true;
 		};

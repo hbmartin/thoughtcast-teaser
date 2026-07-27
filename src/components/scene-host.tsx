@@ -7,6 +7,13 @@ import { ensureSceneFonts, onFontsLate } from "~/lib/scene/fonts";
 import { createInk } from "~/lib/scene/ink";
 import { solveLayout } from "~/lib/scene/layout";
 import { createAccentResolver } from "~/lib/scene/palette";
+import {
+	markSceneOnce,
+	measureSceneFromNavigationOnce,
+	measureSceneOnce,
+	SCENE_MARKS,
+	SCENE_MEASURES,
+} from "~/lib/scene/performance";
 import { createPointerTracker, isCoarsePointer } from "~/lib/scene/pointer";
 import { createRipples } from "~/lib/scene/ripples";
 import { getSettings, subscribeSettings } from "~/lib/scene/settings";
@@ -24,14 +31,15 @@ const ARIA_LABEL =
 /** A curated moment for prefers-reduced-motion: crest mid-bloom, chart alive. */
 const FROZEN_T = 4.0;
 
+type SceneState = "loading" | "rendered" | "visible" | "failed";
+
 export default function SceneHost({
 	createRenderer,
 }: {
 	createRenderer: RendererFactory;
 }) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
-	const [ready, setReady] = useState(false);
-	const [failed, setFailed] = useState(false);
+	const [sceneState, setSceneState] = useState<SceneState>("loading");
 
 	useEffect(() => {
 		const canvas = canvasRef.current;
@@ -39,7 +47,7 @@ export default function SceneHost({
 
 		let disposed = false;
 		let raf = 0;
-		const abort = new AbortController();
+		let firstFrameDrawn = false;
 
 		const reduced = window.matchMedia(
 			"(prefers-reduced-motion: reduce)",
@@ -64,9 +72,7 @@ export default function SceneHost({
 		});
 
 		let textEpoch = 0;
-		const cancelLate = onFontsLate(() => {
-			textEpoch++;
-		});
+		let cancelLate = () => {};
 
 		let layout = solveLayout(window.innerWidth, window.innerHeight);
 		// mutable: context restoration retires the instance and builds a new one
@@ -82,7 +88,7 @@ export default function SceneHost({
 			pointer.update();
 			accent.update(settingsRef.current.accent, dt);
 			ink.update(t);
-			ripples.update(dt);
+			ripples.update(dt, t);
 			const centerU = layout.rippleCenter.x / layout.width;
 			const clusterScale = (SOURCE.width * layout.scale) / layout.width;
 			signal.update(t, {
@@ -118,32 +124,79 @@ export default function SceneHost({
 			if (state) renderer.frame(state, layout);
 		};
 
+		const completeFirstFrame = () => {
+			if (firstFrameDrawn || disposed) return;
+			firstFrameDrawn = true;
+			markSceneOnce(SCENE_MARKS.firstFrame);
+			measureSceneFromNavigationOnce(
+				SCENE_MEASURES.timeToFirstFrame,
+				SCENE_MARKS.firstFrame,
+			);
+			markSceneOnce(SCENE_MARKS.fadeStart);
+			setSceneState("rendered");
+		};
+
 		const loop = () => {
 			if (disposed) return;
 			const t = clock.now();
 			renderer.frame(buildFrame(t, clock.dt()), layout);
+			completeFirstFrame();
 			raf = requestAnimationFrame(loop);
 		};
 
 		const start = async () => {
 			applySize();
+			markSceneOnce(SCENE_MARKS.sceneInitStart);
+			markSceneOnce(SCENE_MARKS.rendererInitStart);
+			markSceneOnce(SCENE_MARKS.fontLoadStart);
+			const rendererInit = renderer.init(canvas, layout, quality).then(() => {
+				if (disposed) return;
+				markSceneOnce(SCENE_MARKS.rendererInitEnd);
+				measureSceneOnce(
+					SCENE_MEASURES.rendererInit,
+					SCENE_MARKS.rendererInitStart,
+					SCENE_MARKS.rendererInitEnd,
+				);
+			});
+			const fontsReady = ensureSceneFonts().then((result) => {
+				if (disposed) return result;
+				markSceneOnce(SCENE_MARKS.fontGateEnd, result);
+				measureSceneOnce(
+					SCENE_MEASURES.fontGate,
+					SCENE_MARKS.fontLoadStart,
+					SCENE_MARKS.fontGateEnd,
+				);
+				if (result.timedOut) markSceneOnce(SCENE_MARKS.fontTimeout);
+				return result;
+			});
 			try {
-				await Promise.all([
-					renderer.init(canvas, layout, quality),
-					ensureSceneFonts(),
-				]);
+				const [, fontResult] = await Promise.all([rendererInit, fontsReady]);
+				if (!disposed && !fontResult.loaded) {
+					cancelLate = onFontsLate(() => {
+						if (disposed) return;
+						textEpoch++;
+						markSceneOnce(SCENE_MARKS.fontLateReady);
+					});
+				}
 			} catch (err) {
 				if (!disposed) {
 					console.error("scene init failed:", err);
-					setFailed(true);
+					markSceneOnce(SCENE_MARKS.sceneFailed);
+					setSceneState("failed");
 				}
 				return;
 			}
 			if (disposed) return;
 			renderer.resize(layout, quality);
-			setReady(true);
+			markSceneOnce(SCENE_MARKS.rendererResizeEnd);
+			measureSceneOnce(
+				SCENE_MEASURES.sceneInit,
+				SCENE_MARKS.sceneInitStart,
+				SCENE_MARKS.rendererResizeEnd,
+			);
 			if (reduced) {
 				drawStatic();
+				completeFirstFrame();
 			} else {
 				pointer.attach();
 				raf = requestAnimationFrame(loop);
@@ -189,7 +242,6 @@ export default function SceneHost({
 
 		return () => {
 			disposed = true;
-			abort.abort();
 			cancelAnimationFrame(raf);
 			cancelLate();
 			unsubscribe();
@@ -202,27 +254,39 @@ export default function SceneHost({
 		};
 	}, [createRenderer]);
 
-	if (failed) {
-		return (
-			<main className="fixed inset-0 bg-[#0a0a0a]">
-				{/* eslint-disable-next-line @next/next/no-img-element */}
-				<img
-					src={ASSET_PATHS.plateFull}
-					alt={ARIA_LABEL}
-					className="h-full w-full object-contain"
-				/>
-			</main>
-		);
-	}
-
 	return (
 		<main className="fixed inset-0 bg-[#0a0a0a]">
+			{sceneState === "failed" && (
+				<>
+					{/* biome-ignore lint/performance/noImgElement: The fallback must bypass image optimization if rendering fails. */}
+					<img
+						src={ASSET_PATHS.plateFull}
+						alt={ARIA_LABEL}
+						className="absolute inset-0 h-full w-full object-contain"
+					/>
+				</>
+			)}
 			<canvas
 				ref={canvasRef}
-				role="img"
-				aria-label={ARIA_LABEL}
-				className={`h-full w-full transition-opacity duration-1000 ${
-					ready ? "opacity-100" : "opacity-0"
+				role={sceneState === "failed" ? undefined : "img"}
+				aria-label={sceneState === "failed" ? undefined : ARIA_LABEL}
+				aria-hidden={sceneState === "failed" ? true : undefined}
+				data-scene-state={sceneState}
+				onTransitionEnd={(event) => {
+					if (event.propertyName !== "opacity" || sceneState !== "rendered") {
+						return;
+					}
+					markSceneOnce(SCENE_MARKS.fullyVisible);
+					measureSceneFromNavigationOnce(
+						SCENE_MEASURES.timeToFullyVisible,
+						SCENE_MARKS.fullyVisible,
+					);
+					setSceneState("visible");
+				}}
+				className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${
+					sceneState === "rendered" || sceneState === "visible"
+						? "opacity-100"
+						: "opacity-0"
 				}`}
 			/>
 		</main>

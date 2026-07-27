@@ -8,7 +8,7 @@ export const DEFAULT_SETTINGS: Settings = {
 	shimmer: true,
 	parts: true,
 	parallax: true,
-	accent: 0,
+	accent: 3,
 };
 
 type Listener = (s: Settings) => void;
@@ -43,7 +43,7 @@ function load(): Settings {
 	bool("parts");
 	bool("parallax");
 	const accent = params.get("accent");
-	if (accent === "0" || accent === "1" || accent === "2") {
+	if (["0", "1", "2", "3"].includes(accent ?? "")) {
 		s.accent = Number(accent) as Settings["accent"];
 	}
 	return s;
