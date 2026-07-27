@@ -1,5 +1,5 @@
-import ThoughtcastScene from "~/components/thoughtcast-scene";
+import VariantScene from "~/components/variant-scene";
 
-export default function Home() {
-	return <ThoughtcastScene />;
+export default function Page() {
+	return <VariantScene variant="hybrid-canvas" />;
 }
