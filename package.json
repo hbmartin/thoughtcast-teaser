@@ -18,6 +18,7 @@
 		"perf:compare": "node scripts/perf/compare-cli.mjs",
 		"perf:history": "node scripts/perf/history.mjs",
 		"perf:ci": "node scripts/perf/ci.mjs",
+		"test:routes": "node --test scripts/route-metadata.test.mjs",
 		"test:perf": "node --test scripts/perf/*.test.mjs"
 	},
 	"dependencies": {

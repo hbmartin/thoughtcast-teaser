@@ -1,35 +1,29 @@
 import VariantScene from "~/components/variant-scene";
+import { normalizePathname, routeMetadata } from "~/lib/route-metadata.mjs";
 import type { VariantId } from "~/lib/scene/types";
 import { VARIANTS } from "~/lib/scene/variants";
 
 const HOME_VARIANT: VariantId = "hybrid-canvas";
 
-function normalizePathname(pathname: string): string {
-	if (pathname === "/") return pathname;
-	return pathname.replace(/\/+$/, "");
-}
-
 function routeVariant(pathname: string): VariantId | null {
 	return VARIANTS.find((variant) => variant.path === pathname)?.id ?? null;
 }
 
-function routeTitle(pathname: string): string {
-	if (pathname === "/") return "ThoughtCast";
-	if (pathname === "/v") return "Variants · ThoughtCast";
-	const variant = VARIANTS.find((candidate) => candidate.path === pathname);
-	return variant ? `${variant.title} · ThoughtCast` : "Not Found · ThoughtCast";
+function setMetaContent(selector: string, content: string): void {
+	const element = document.querySelector<HTMLMetaElement>(selector);
+	if (element) element.content = content;
 }
 
 export function setRouteMetadata(rawPathname: string): void {
-	const pathname = normalizePathname(rawPathname);
-	document.title = routeTitle(pathname);
-	let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
-	if (!robots) {
-		robots = document.createElement("meta");
-		robots.name = "robots";
-		document.head.append(robots);
-	}
-	robots.content = pathname === "/" ? "index, follow" : "noindex, nofollow";
+	const metadata = routeMetadata(rawPathname);
+	document.title = metadata.title;
+	setMetaContent('meta[name="description"]', metadata.description);
+	setMetaContent('meta[name="robots"]', metadata.robots);
+	setMetaContent('meta[property="og:title"]', metadata.title);
+	setMetaContent('meta[property="og:description"]', metadata.description);
+	setMetaContent('meta[property="og:url"]', metadata.canonicalUrl);
+	setMetaContent('meta[name="twitter:title"]', metadata.title);
+	setMetaContent('meta[name="twitter:description"]', metadata.description);
 }
 
 function VariantIndex() {
