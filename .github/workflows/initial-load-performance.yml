@@ -1,0 +1,100 @@
+name: Initial-load performance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      reset_anchor:
+        description: Replace the historical performance anchor with this main commit
+        required: false
+        type: boolean
+        default: false
+      reset_reason:
+        description: Required reason when resetting the anchor
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: initial-load-performance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.17.0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.13.0
+          cache: pnpm
+      - uses: actions/cache@v5
+        with:
+          path: ~/.cache/thoughtcast-performance
+          key: ${{ runner.os }}-chrome-151.0.7922.47
+      - run: pnpm install --frozen-lockfile
+      - name: Benchmark base and head
+        id: benchmark
+        env:
+          PERF_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          PERF_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
+          PERF_RESET_ANCHOR: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_anchor || false }}
+        run: pnpm perf:ci
+      - name: Add benchmark summary
+        if: always()
+        run: test ! -f .perf-ci/summary.md || cat .perf-ci/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload benchmark data
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: initial-load-performance-${{ github.run_id }}
+          path: .perf-ci/
+          retention-days: 90
+          if-no-files-found: error
+
+  record-history:
+    name: Record performance history
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: initial-load-performance-history
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.13.0
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: initial-load-performance-${{ github.run_id }}
+          path: .perf-ci
+      - name: Store structured Git note
+        env:
+          RESET_ANCHOR: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_anchor || false }}
+          RESET_REASON: ${{ inputs.reset_reason || '' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          args=(store --result .perf-ci/head.json --sha "$GITHUB_SHA")
+          if [[ "$RESET_ANCHOR" == "true" ]]; then
+            if [[ -z "$RESET_REASON" ]]; then
+              echo "reset_reason is required when reset_anchor is true" >&2
+              exit 2
+            fi
+            args+=(--reset-anchor --reason "$RESET_REASON")
+          fi
+          node scripts/perf/notes-cli.mjs "${args[@]}"

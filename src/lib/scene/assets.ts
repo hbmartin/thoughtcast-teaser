@@ -1,3 +1,10 @@
+import {
+	assetDecodeMeasureName,
+	assetTimingName,
+	markSceneOnce,
+	measureSceneOnce,
+} from "./performance";
+
 export function loadImage(
 	url: string,
 	signal?: AbortSignal,
@@ -11,10 +18,21 @@ export function loadImage(
 		signal?.addEventListener("abort", onAbort, { once: true });
 		img.onload = () => {
 			signal?.removeEventListener("abort", onAbort);
+			const responseMark = assetTimingName(url, "response");
+			const decodedMark = assetTimingName(url, "decoded");
+			markSceneOnce(responseMark, { url });
 			img
 				.decode()
-				.then(() => resolve(img))
-				.catch(() => resolve(img));
+				.catch(() => undefined)
+				.then(() => {
+					markSceneOnce(decodedMark, { url });
+					measureSceneOnce(
+						assetDecodeMeasureName(url),
+						responseMark,
+						decodedMark,
+					);
+					resolve(img);
+				});
 		};
 		img.onerror = () => {
 			signal?.removeEventListener("abort", onAbort);
