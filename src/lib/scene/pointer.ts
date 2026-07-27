@@ -23,6 +23,15 @@ export function createPointerTracker(): PointerTracker {
 		state.active = true;
 	};
 
+	const onOut = (e: PointerEvent) => {
+		// pointerout fires on every element boundary; a null relatedTarget
+		// means the pointer left the window entirely
+		if (e.relatedTarget === null) state.active = false;
+	};
+	const onInactive = () => {
+		state.active = false;
+	};
+
 	return {
 		state,
 		update() {
@@ -33,9 +42,15 @@ export function createPointerTracker(): PointerTracker {
 		},
 		attach() {
 			window.addEventListener("pointermove", onMove);
+			window.addEventListener("pointerout", onOut);
+			window.addEventListener("pointercancel", onInactive);
+			window.addEventListener("blur", onInactive);
 		},
 		detach() {
 			window.removeEventListener("pointermove", onMove);
+			window.removeEventListener("pointerout", onOut);
+			window.removeEventListener("pointercancel", onInactive);
+			window.removeEventListener("blur", onInactive);
 		},
 	};
 }

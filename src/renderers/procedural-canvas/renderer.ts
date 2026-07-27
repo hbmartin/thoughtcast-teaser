@@ -1,15 +1,9 @@
 import { loadImage } from "~/lib/scene/assets";
 import { ASSET_PATHS, INK_DARK, RIPPLE } from "~/lib/scene/constants";
 import { hash1 } from "~/lib/scene/prng";
-import { type TextAtlas, renderTextAtlas } from "~/lib/scene/text-layer";
-import type {
-	FrameState,
-	Quality,
-	Renderer,
-	SceneLayout,
-} from "~/lib/scene/types";
+import { renderTextAtlas, type TextAtlas } from "~/lib/scene/text-layer";
+import type { FrameState, Renderer, SceneLayout } from "~/lib/scene/types";
 import {
-	CREAM_CSS,
 	creamAlpha,
 	paintCenterSheen,
 	paintChartGrid,
@@ -17,8 +11,8 @@ import {
 	paintRingPlate,
 	paintVignette,
 } from "../canvas-shared/engraving";
-import { type Grain, createGrain } from "../canvas-shared/grain";
-import { type Layer, createLayer } from "../canvas-shared/layers";
+import { createGrain, type Grain } from "../canvas-shared/grain";
+import { createLayer, type Layer } from "../canvas-shared/layers";
 import { drawMachine, drawMovingParts } from "./machine";
 
 /** Source-space extent of the cached machine layer (px). */
@@ -51,15 +45,25 @@ export function createRenderer(): Renderer {
 		paintChartGrid(bc, layout);
 		paintVignette(bc, layout.width, layout.height);
 
+		// the machine bake is expensive (thousands of hatch strokes into a
+		// ~30 MB canvas at dpr 2) — reuse it when its pixel size is unchanged
 		const k = layout.scale * dpr;
+		const w = Math.ceil(MACHINE_EXTENT.w * k);
+		const h = Math.ceil(MACHINE_EXTENT.h * k);
+		if (machineLayer && machineLayer.width === w && machineLayer.height === h) {
+			return;
+		}
 		const c = document.createElement("canvas");
-		c.width = Math.ceil(MACHINE_EXTENT.w * k);
-		c.height = Math.ceil(MACHINE_EXTENT.h * k);
+		c.width = w;
+		c.height = h;
 		const mc = c.getContext("2d");
 		if (mc) {
 			mc.scale(k, k);
-			drawMachine(mc, { t: 0, partsOn: false, stage: 3 });
+			drawMachine(mc, { stage: 3 });
 			machineLayer = c;
+		} else {
+			// a stale layer would be drawn mis-scaled at the new size — drop it
+			machineLayer = null;
 		}
 	};
 
@@ -209,6 +213,7 @@ export function createRenderer(): Renderer {
 			}
 		},
 		resize(layout, quality) {
+			if (!ctx) return;
 			dpr = quality.dpr;
 			rebuild(layout);
 		},

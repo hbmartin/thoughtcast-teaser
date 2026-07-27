@@ -3,14 +3,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+	metadataBase: new URL("https://thoughtcast.fm"),
 	title: {
 		default: "ThoughtCast",
 		template: "%s · ThoughtCast",
 	},
-	description: "Thoughts, transmitted. ThoughtCast is coming September 2026.",
+	description: "Thoughts, transmitted. ThoughtCast is coming October 2026.",
 	openGraph: {
 		title: "ThoughtCast",
-		description: "Thoughts, transmitted. ThoughtCast is coming September 2026.",
+		description: "Thoughts, transmitted. ThoughtCast is coming October 2026.",
 		siteName: "ThoughtCast",
 		images: [
 			{

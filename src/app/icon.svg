@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<title>ThoughtCast icon</title>
 	<rect width="64" height="64" rx="12" fill="#0a0a0a"/>
 	<path d="M32 8 C26 22 24 30 25 38 C26 46 30 52 32 55 C34 52 38 46 39 38 C40 30 38 22 32 8 Z" fill="none" stroke="#d6d0c2" stroke-width="2.4"/>
 	<circle cx="32" cy="30" r="3" fill="#d6d0c2"/>

@@ -98,7 +98,7 @@ export const ACCENTS = {
 /** Copy. */
 export const COPY = {
 	title: "ThoughtCast",
-	date: "SEPTEMBER 2026",
+	date: "OCTOBER 2026",
 } as const;
 
 export const ASSET_PATHS = {

@@ -1,6 +1,6 @@
 import { INK_DARK, RIPPLE } from "~/lib/scene/constants";
 import { hash1, hash2 } from "~/lib/scene/prng";
-import { type TextAtlas, renderTextAtlas } from "~/lib/scene/text-layer";
+import { renderTextAtlas, type TextAtlas } from "~/lib/scene/text-layer";
 import type {
 	DropPhase,
 	FrameState,
@@ -17,8 +17,8 @@ import {
 	paintRingPlate,
 	paintVignette,
 } from "../canvas-shared/engraving";
-import { type Grain, createGrain } from "../canvas-shared/grain";
-import { type Layer, createLayer } from "../canvas-shared/layers";
+import { createGrain, type Grain } from "../canvas-shared/grain";
+import { createLayer, type Layer } from "../canvas-shared/layers";
 import { loadMaskedMachine } from "../hybrid-shared/masked-machine";
 
 /** Canvas 2D twin of the flagship hybrid-webgl scene, leaning into Canvas
@@ -66,6 +66,11 @@ function mixCss(a: Rgb, b: Rgb, k: number, alpha = 1): string {
 	return alpha >= 1
 		? `rgb(${r}, ${g}, ${bl})`
 		: `rgba(${r}, ${g}, ${bl}, ${Math.max(alpha, 0).toFixed(3)})`;
+}
+
+/** Format a single 0-1 Rgb as a css color, no mixing. */
+function rgba01(c: Rgb, alpha = 1): string {
+	return mixCss(c, c, 0, alpha);
 }
 
 /** Bake a soft alpha feather into the machine crop's left/right/top edges so
@@ -122,6 +127,8 @@ export function createRenderer(): Renderer {
 	let blotActive = false;
 	let lineXs = new Float32Array(0);
 	let lineYs = new Float32Array(0);
+	let disposed = false;
+	let abort: AbortController | null = null;
 
 	/** Radial glow approximating the flagship's exp(-d/R0) impact flash. */
 	const buildFlash = (layout: SceneLayout, rgb: Rgb): CanvasGradient | null => {
@@ -129,10 +136,10 @@ export function createRenderer(): Renderer {
 		const cx = layout.rippleCenter.x;
 		const cy = layout.rippleCenter.y;
 		const g = main.createRadialGradient(cx, cy, 0, cx, cy, flashRadius);
-		g.addColorStop(0, mixCss(rgb, rgb, 0, 1));
-		g.addColorStop(0.33, mixCss(rgb, rgb, 0, 0.37));
-		g.addColorStop(0.67, mixCss(rgb, rgb, 0, 0.14));
-		g.addColorStop(1, mixCss(rgb, rgb, 0, 0));
+		g.addColorStop(0, rgba01(rgb, 1));
+		g.addColorStop(0.33, rgba01(rgb, 0.37));
+		g.addColorStop(0.67, rgba01(rgb, 0.14));
+		g.addColorStop(1, rgba01(rgb, 0));
 		return g;
 	};
 
@@ -284,7 +291,7 @@ export function createRenderer(): Renderer {
 				}
 			}
 			ctx.globalAlpha = Math.min(0.4 + 0.28 * sh, 0.78);
-			ctx.fillStyle = mixCss(col, col, 0);
+			ctx.fillStyle = rgba01(col);
 			ctx.fillRect(bx, baseline - h, barW, h);
 			ctx.fillRect(bx, baseline, barW, h * 0.72);
 		}
@@ -377,7 +384,12 @@ export function createRenderer(): Renderer {
 	return {
 		async init(canvas, layout, q) {
 			quality = q;
-			const masked = await loadMaskedMachine();
+			const controller = new AbortController();
+			abort = controller;
+			const masked = await loadMaskedMachine(controller.signal);
+			// dispose() may have run while the image was in flight (StrictMode
+			// double-mount, context-restore retirement) — never resurrect state
+			if (disposed) return;
 			machine = featherMachine(masked);
 			main = canvas.getContext("2d");
 			if (!main) throw new Error("2d context unavailable");
@@ -445,7 +457,7 @@ export function createRenderer(): Renderer {
 							? state.accent.rgb2
 							: state.accent.rgb;
 					ctx.globalAlpha = 0.1 * state.accent.amount * Math.min(sf, 1.8);
-					ctx.fillStyle = mixCss(tone, tone, 0);
+					ctx.fillStyle = rgba01(tone);
 					const ry = rOut * RIPPLE.squash;
 					ctx.fillRect(ccx - rOut, ccy - ry, rOut * 2, ry * 2);
 				}
@@ -613,8 +625,8 @@ export function createRenderer(): Renderer {
 					ctx.globalAlpha = 1;
 					const g = ctx.createRadialGradient(dx, dy, 0, dx, dy, r * 3);
 					const ga = 0.3 * amt * state.drop.alpha;
-					g.addColorStop(0, mixCss(state.accent.rgb, state.accent.rgb, 0, ga));
-					g.addColorStop(1, mixCss(state.accent.rgb, state.accent.rgb, 0, 0));
+					g.addColorStop(0, rgba01(state.accent.rgb, ga));
+					g.addColorStop(1, rgba01(state.accent.rgb, 0));
 					ctx.fillStyle = g;
 					ctx.fillRect(dx - r * 3, dy - r * 3, r * 6, r * 6);
 				}
@@ -626,6 +638,8 @@ export function createRenderer(): Renderer {
 		},
 
 		dispose() {
+			disposed = true;
+			abort?.abort();
 			main = null;
 			machine = null;
 			base = null;
