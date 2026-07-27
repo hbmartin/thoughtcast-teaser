@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
 	getSettings,
@@ -8,7 +7,7 @@ import {
 	subscribeSettings,
 } from "~/lib/scene/settings";
 import type { Settings, VariantId } from "~/lib/scene/types";
-import { VARIANTS, variantById } from "~/lib/scene/variants";
+import { variantById } from "~/lib/scene/variants";
 
 const ACCENT_LABELS = ["Mono", "Gold", "Teal"] as const;
 
@@ -53,9 +52,6 @@ export default function ControlsPanel({ variant }: { variant: VariantId }) {
 	if (hidden) return null;
 
 	const meta = variantById(variant);
-	const idx = VARIANTS.findIndex((v) => v.id === variant);
-	const prev = VARIANTS[(idx + VARIANTS.length - 1) % VARIANTS.length];
-	const next = VARIANTS[(idx + 1) % VARIANTS.length];
 
 	return (
 		<div
@@ -103,25 +99,6 @@ export default function ControlsPanel({ variant }: { variant: VariantId }) {
 							{ACCENT_LABELS[settings.accent]} ▸
 						</span>
 					</button>
-					<div className="mt-2 flex items-center justify-between border-t border-[#d6d0c2]/20 pt-2 text-[11px] tracking-[0.18em] uppercase">
-						<Link
-							href={prev.path}
-							className="text-[#d6d0c2]/70 hover:text-[#d6d0c2]"
-							title={prev.title}
-						>
-							◂
-						</Link>
-						<Link href="/v" className="text-[#d6d0c2]/70 hover:text-[#d6d0c2]">
-							Index
-						</Link>
-						<Link
-							href={next.path}
-							className="text-[#d6d0c2]/70 hover:text-[#d6d0c2]"
-							title={next.title}
-						>
-							▸
-						</Link>
-					</div>
 				</div>
 			)}
 			<button
