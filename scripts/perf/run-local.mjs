@@ -8,6 +8,7 @@ import {
 	run,
 	startReadyServer,
 	stopServer,
+	stopServerBestEffort,
 } from "./process.mjs";
 import {
 	compareResults,
@@ -114,17 +115,8 @@ try {
 	benchmarkError = error;
 }
 
-let cleanupError = null;
-try {
-	await stopServer(server.child);
-} catch (error) {
-	cleanupError = error;
-}
-
 if (benchmarkError) {
-	if (cleanupError) {
-		console.error(`server cleanup failed: ${cleanupError.message}`);
-	}
+	await stopServerBestEffort(server.child);
 	throw benchmarkError;
 }
-if (cleanupError) throw cleanupError;
+await stopServer(server.child);

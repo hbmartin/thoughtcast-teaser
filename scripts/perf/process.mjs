@@ -148,12 +148,7 @@ export async function startReadyServer(
 			return { child, port: candidatePort, url };
 		} catch (error) {
 			const exitedEarly = hasExited(child);
-			try {
-				await stopServer(child);
-			} catch (stopError) {
-				// best-effort cleanup; the readiness error below is the diagnosis
-				console.error(`server cleanup failed: ${stopError.message}`);
-			}
+			await stopServerBestEffort(child);
 			lastError = error;
 			if (port !== null || !exitedEarly) throw error;
 		}
@@ -230,15 +225,27 @@ export async function stopServer(
 	} else {
 		await waitForGroupExit(child.pid, gracePeriodMs, killProcess);
 	}
-	if (signalGroup(child.pid, 0, killProcess)) {
+	const groupSurvivedTerm = signalGroup(child.pid, 0, killProcess);
+	if (groupSurvivedTerm) {
 		signalGroup(child.pid, "SIGKILL", killProcess);
-		if (!(await waitForGroupExit(child.pid, gracePeriodMs, killProcess))) {
-			throw new Error(
-				`server process group ${child.pid} survived SIGKILL for ${gracePeriodMs}ms`,
-			);
-		}
 	}
 	if (exited && !hasExited(child)) await exited;
+	if (
+		groupSurvivedTerm &&
+		!(await waitForGroupExit(child.pid, gracePeriodMs, killProcess))
+	) {
+		throw new Error(
+			`server process group ${child.pid} survived SIGKILL for ${gracePeriodMs}ms`,
+		);
+	}
+}
+
+export async function stopServerBestEffort(child, options) {
+	try {
+		await stopServer(child, options);
+	} catch (error) {
+		console.error(`server cleanup failed: ${error.message}`);
+	}
 }
 
 export function argumentValue(args, name, fallback = null) {

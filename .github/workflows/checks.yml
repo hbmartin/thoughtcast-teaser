@@ -32,3 +32,4 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test:perf
       - run: pnpm test:routes
+      - run: pnpm build

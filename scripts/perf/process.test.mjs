@@ -5,10 +5,13 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { loadConfigFromFile } from "vite";
 import {
 	getFreePort,
 	startReadyServer,
 	stopServer,
+	stopServerBestEffort,
 	waitForServer,
 } from "./process.mjs";
 
@@ -66,6 +69,29 @@ test("stopServer surfaces process-group signaling errors", {
 		),
 		(candidate) => candidate === error,
 	);
+});
+
+test("stopServerBestEffort logs cleanup failures without rejecting", {
+	skip: process.platform === "win32",
+}, async () => {
+	const messages = [];
+	const originalConsoleError = console.error;
+	console.error = (message) => messages.push(message);
+	try {
+		await stopServerBestEffort(
+			{ pid: 123_456, exitCode: null, signalCode: "SIGTERM" },
+			{
+				killProcess() {
+					throw new Error("operation not permitted");
+				},
+			},
+		);
+	} finally {
+		console.error = originalConsoleError;
+	}
+	assert.deepEqual(messages, [
+		"server cleanup failed: operation not permitted",
+	]);
 });
 
 test("stopServer reports a process group that survives SIGKILL", {
@@ -153,15 +179,25 @@ process.stdout.write(String(grandchild.pid) + "\\n", () => process.exit(0));`,
 });
 
 test("vite preview config honors the HOST/PORT contract startServer sets", async () => {
-	const source = await readFile(
-		new URL("../../vite.config.ts", import.meta.url),
-		"utf8",
-	);
-	const preview = source.match(/preview:\s*\{([^}]*)\}/)?.[1];
-	assert.ok(preview, "vite.config.ts must define a preview block");
-	assert.match(preview, /host:.*process\.env\.HOST/);
-	assert.match(preview, /port:.*process\.env\.PORT/);
-	assert.match(preview, /strictPort:\s*true/);
+	const originalHost = process.env.HOST;
+	const originalPort = process.env.PORT;
+	process.env.HOST = "127.0.0.42";
+	process.env.PORT = "49152";
+	try {
+		const loaded = await loadConfigFromFile(
+			{ command: "serve", mode: "test" },
+			fileURLToPath(new URL("../../vite.config.ts", import.meta.url)),
+		);
+		assert.ok(loaded, "vite.config.ts must load successfully");
+		assert.equal(loaded.config.preview?.host, "127.0.0.42");
+		assert.equal(loaded.config.preview?.port, 49_152);
+		assert.equal(loaded.config.preview?.strictPort, true);
+	} finally {
+		if (originalHost === undefined) delete process.env.HOST;
+		else process.env.HOST = originalHost;
+		if (originalPort === undefined) delete process.env.PORT;
+		else process.env.PORT = originalPort;
+	}
 });
 
 test("startReadyServer does not retry when an explicit port is requested", async (t) => {
