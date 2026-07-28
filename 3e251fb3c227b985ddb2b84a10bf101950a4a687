@@ -1,0 +1,3893 @@
+{
+  "schemaVersion": 1,
+  "profileVersion": 1,
+  "commitSha": "3e251fb3c227b985ddb2b84a10bf101950a4a687",
+  "recordedAt": "2026-07-28T01:21:20.234Z",
+  "url": "http://127.0.0.1:35731/",
+  "source": {},
+  "toolchain": {
+    "chromeBuildId": "151.0.7922.47",
+    "browserVersion": "HeadlessChrome/151.0.7922.47",
+    "nodeVersion": "v22.13.0",
+    "platform": "linux-x64"
+  },
+  "available": true,
+  "profiles": {
+    "mobile": {
+      "config": {
+        "name": "mobile",
+        "gate": true,
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 3,
+        "isMobile": true,
+        "hasTouch": true,
+        "cpuThrottling": 4,
+        "network": "Fast 4G",
+        "runs": 7
+      },
+      "fingerprint": "168175ac05af5877",
+      "samples": [
+        {
+          "sample": 1,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 1.7000000000043656,
+            "responseEnd": 168.90000000000146,
+            "domContentLoaded": 536.2999999999956,
+            "load": 536.2999999999956,
+            "fcp": 576,
+            "lcp": 576,
+            "rendererModuleEnd": 759.7999999999956,
+            "fontGateEnd": 995,
+            "assetResponse": 1409.9999999999927,
+            "assetDecoded": 1456.5999999999985,
+            "rendererInitEnd": 1948.4999999999927,
+            "rendererResizeEnd": 2053.7999999999956,
+            "firstCompleteFrame": 2213.5999999999985,
+            "fadeStart": 2213.5999999999985,
+            "fullyVisible": 3353.7000000000044,
+            "longTaskCount": 23,
+            "longTaskTotal": 2028,
+            "blockingTime": 878
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 578,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 759.7999999999956,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 773.1999999999971,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 773.1999999999971,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 773.1999999999971,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 995,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 1409.9999999999927,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 1456.5999999999985,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 1948.4999999999927,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 2053.7999999999956,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 2213.5999999999985,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 2213.5999999999985,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 3353.7000000000044,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 2213.5999999999985
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 3353.7000000000044
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 578,
+                "duration": 181.79999999999563
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 773.1999999999971,
+                "duration": 221.8000000000029
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 773.1999999999971,
+                "duration": 1175.2999999999956
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 773.1999999999971,
+                "duration": 1280.5999999999985
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 1409.9999999999927,
+                "duration": 46.60000000000582
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 2.900000000001455,
+                "responseEnd": 168.90000000000146,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 191.29999999999563,
+                "responseStart": 194.79999999999563,
+                "responseEnd": 409.29999999999563,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 193,
+                "responseStart": 198.09999999999854,
+                "responseEnd": 455.59999999999854,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 193.09999999999854,
+                "responseStart": 197.40000000000146,
+                "responseEnd": 372.79999999999563,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 579.7999999999956,
+                "responseStart": 582.5,
+                "responseEnd": 756.1999999999971,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 580.5999999999985,
+                "responseStart": 583.6999999999971,
+                "responseEnd": 749.1999999999971,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 580.6999999999971,
+                "responseStart": 584.9000000000015,
+                "responseEnd": 754.9000000000015,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 581.7999999999956,
+                "responseStart": 584.7999999999956,
+                "responseEnd": 752.1999999999971,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 775.5,
+                "responseStart": 778.0999999999985,
+                "responseEnd": 988.5,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 776.4000000000015,
+                "responseStart": 778.1999999999971,
+                "responseEnd": 1404.4999999999927,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 23169,
+          "legacyBaseline": false
+        },
+        {
+          "sample": 2,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 1.1999999999970896,
+            "responseEnd": 168.3000000000029,
+            "domContentLoaded": 531.1999999999971,
+            "load": 531.8999999999942,
+            "fcp": 572,
+            "lcp": 572,
+            "rendererModuleEnd": 756.1000000000058,
+            "fontGateEnd": 988.3999999999942,
+            "assetResponse": 1399.800000000003,
+            "assetDecoded": 1441.6000000000058,
+            "rendererInitEnd": 1946.8999999999942,
+            "rendererResizeEnd": 2052.199999999997,
+            "firstCompleteFrame": 2216.100000000006,
+            "fadeStart": 2216.5,
+            "fullyVisible": 3407.5,
+            "longTaskCount": 25,
+            "longTaskTotal": 2150,
+            "blockingTime": 900
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 573.1000000000058,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 756.1000000000058,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 768.3000000000029,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 768.3000000000029,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 768.3000000000029,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 988.3999999999942,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 1399.800000000003,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 1441.6000000000058,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 1946.8999999999942,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 2052.199999999997,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 2216.100000000006,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 2216.5,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 3407.5,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 2216.100000000006
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 3407.5
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 573.1000000000058,
+                "duration": 183
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 768.3000000000029,
+                "duration": 220.09999999999127
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 768.3000000000029,
+                "duration": 1178.5999999999913
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 768.3000000000029,
+                "duration": 1283.8999999999942
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 1399.800000000003,
+                "duration": 41.80000000000291
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 2.3000000000029104,
+                "responseEnd": 168.3000000000029,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 190.10000000000582,
+                "responseStart": 191.8000000000029,
+                "responseEnd": 406.3999999999942,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 191.1999999999971,
+                "responseStart": 194.6999999999971,
+                "responseEnd": 452.1999999999971,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 192.10000000000582,
+                "responseStart": 195.89999999999418,
+                "responseEnd": 369.1000000000058,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 575.1000000000058,
+                "responseStart": 578.3000000000029,
+                "responseEnd": 752.8000000000029,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 575.6000000000058,
+                "responseStart": 578.6999999999971,
+                "responseEnd": 745.8999999999942,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 576.1999999999971,
+                "responseStart": 579,
+                "responseEnd": 751.3999999999942,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 577.1000000000058,
+                "responseStart": 580.3999999999942,
+                "responseEnd": 747.6999999999971,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 770.1999999999971,
+                "responseStart": 772.3999999999942,
+                "responseEnd": 982.3000000000029,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 770.8999999999942,
+                "responseStart": 772.6000000000058,
+                "responseEnd": 1398.199999999997,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 23189,
+          "legacyBaseline": false
+        },
+        {
+          "sample": 3,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 1.5,
+            "responseEnd": 168.5,
+            "domContentLoaded": 540.7000000000116,
+            "load": 540.7000000000116,
+            "fcp": 584,
+            "lcp": 584,
+            "rendererModuleEnd": 765.8000000000029,
+            "fontGateEnd": 997.6000000000058,
+            "assetResponse": 1414,
+            "assetDecoded": 1461.1000000000058,
+            "rendererInitEnd": 1947.9000000000087,
+            "rendererResizeEnd": 2050.2000000000116,
+            "firstCompleteFrame": 2212.800000000003,
+            "fadeStart": 2212.800000000003,
+            "fullyVisible": 3368.100000000006,
+            "longTaskCount": 23,
+            "longTaskTotal": 2030,
+            "blockingTime": 880
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 582.8000000000029,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 765.8000000000029,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 777.4000000000087,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 777.4000000000087,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 777.4000000000087,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 997.6000000000058,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 1414,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 1461.1000000000058,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 1947.9000000000087,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 2050.2000000000116,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 2212.800000000003,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 2212.800000000003,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 3368.100000000006,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 2212.800000000003
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 3368.100000000006
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 582.8000000000029,
+                "duration": 183
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 777.4000000000087,
+                "duration": 220.1999999999971
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 777.4000000000087,
+                "duration": 1170.5
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 777.4000000000087,
+                "duration": 1272.800000000003
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 1414,
+                "duration": 47.10000000000582
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 2.6000000000058208,
+                "responseEnd": 168.5,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 190.8000000000029,
+                "responseStart": 194.3000000000029,
+                "responseEnd": 409,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 192.20000000001164,
+                "responseStart": 197.40000000000873,
+                "responseEnd": 455.5,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 193,
+                "responseStart": 196.8000000000029,
+                "responseEnd": 371.1000000000058,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 584.9000000000087,
+                "responseStart": 587.4000000000087,
+                "responseEnd": 762,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 585.1000000000058,
+                "responseStart": 588.5,
+                "responseEnd": 754.6000000000058,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 586.8000000000029,
+                "responseStart": 589.4000000000087,
+                "responseEnd": 760.5,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 587,
+                "responseStart": 589.9000000000087,
+                "responseEnd": 757.6000000000058,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 780,
+                "responseStart": 781.8000000000029,
+                "responseEnd": 993.1000000000058,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 780.1000000000058,
+                "responseStart": 782.2000000000116,
+                "responseEnd": 1408.9000000000087,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 23167,
+          "legacyBaseline": false
+        },
+        {
+          "sample": 4,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 3.099999999991269,
+            "responseEnd": 168.5,
+            "domContentLoaded": 540.5,
+            "load": 540.6000000000058,
+            "fcp": 600,
+            "lcp": 600,
+            "rendererModuleEnd": 764.1000000000058,
+            "fontGateEnd": 994.6999999999971,
+            "assetResponse": 1410.1000000000058,
+            "assetDecoded": 1460.6000000000058,
+            "rendererInitEnd": 1969.300000000003,
+            "rendererResizeEnd": 2078.699999999997,
+            "firstCompleteFrame": 2243.600000000006,
+            "fadeStart": 2244.4000000000087,
+            "fullyVisible": 3394.600000000006,
+            "longTaskCount": 23,
+            "longTaskTotal": 2115,
+            "blockingTime": 965
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 579.6999999999971,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 764.1000000000058,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 774.5,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 774.5,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 774.5,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 994.6999999999971,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 1410.1000000000058,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 1460.6000000000058,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 1969.300000000003,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 2078.699999999997,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 2243.600000000006,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 2244.4000000000087,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 3394.600000000006,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 2243.600000000006
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 3394.600000000006
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 579.6999999999971,
+                "duration": 184.40000000000873
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 774.5,
+                "duration": 220.1999999999971
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 774.5,
+                "duration": 1194.800000000003
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 774.5,
+                "duration": 1304.199999999997
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 1410.1000000000058,
+                "duration": 50.5
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 4.5,
+                "responseEnd": 168.5,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 192,
+                "responseStart": 197.60000000000582,
+                "responseEnd": 409.1000000000058,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 192.3000000000029,
+                "responseStart": 200.8000000000029,
+                "responseEnd": 455.90000000000873,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 193.6999999999971,
+                "responseStart": 199.90000000000873,
+                "responseEnd": 372.1999999999971,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 581.5,
+                "responseStart": 585,
+                "responseEnd": 760,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 581.6999999999971,
+                "responseStart": 586.6000000000058,
+                "responseEnd": 752.8000000000029,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 582.5,
+                "responseStart": 586.8000000000029,
+                "responseEnd": 757.9000000000087,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 582.6000000000058,
+                "responseStart": 586.6000000000058,
+                "responseEnd": 752.4000000000087,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 776.5,
+                "responseStart": 779.5,
+                "responseEnd": 988.6000000000058,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 777.1999999999971,
+                "responseStart": 779.6999999999971,
+                "responseEnd": 1404.6000000000058,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 23178,
+          "legacyBaseline": false
+        },
+        {
+          "sample": 5,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 4.899999999994179,
+            "responseEnd": 169.09999999999127,
+            "domContentLoaded": 536.5,
+            "load": 536.5,
+            "fcp": 584,
+            "lcp": 584,
+            "rendererModuleEnd": 771.5,
+            "fontGateEnd": 1003.7999999999884,
+            "assetResponse": 1420.699999999997,
+            "assetDecoded": 1468.7999999999884,
+            "rendererInitEnd": 1981.2999999999884,
+            "rendererResizeEnd": 2085.5999999999913,
+            "firstCompleteFrame": 2240.899999999994,
+            "fadeStart": 2240.899999999994,
+            "fullyVisible": 3427.0999999999913,
+            "longTaskCount": 24,
+            "longTaskTotal": 2076,
+            "blockingTime": 876
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 587.6999999999971,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 771.5,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 783,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 783,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 783,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 1003.7999999999884,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 1420.699999999997,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 1468.7999999999884,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 1981.2999999999884,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 2085.5999999999913,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 2240.899999999994,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 2240.899999999994,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 3427.0999999999913,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 2240.899999999994
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 3427.0999999999913
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 587.6999999999971,
+                "duration": 183.8000000000029
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 783,
+                "duration": 220.79999999998836
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 783,
+                "duration": 1198.2999999999884
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 783,
+                "duration": 1302.5999999999913
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 1420.699999999997,
+                "duration": 48.09999999999127
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 6.2999999999883585,
+                "responseEnd": 169.09999999999127,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 194.79999999998836,
+                "responseStart": 198.79999999998836,
+                "responseEnd": 411.3999999999942,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 195.6999999999971,
+                "responseStart": 201.39999999999418,
+                "responseEnd": 458,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 195.79999999998836,
+                "responseStart": 199.09999999999127,
+                "responseEnd": 373.59999999999127,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 589.8999999999942,
+                "responseStart": 592.6999999999971,
+                "responseEnd": 767.5,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 590,
+                "responseStart": 592.8999999999942,
+                "responseEnd": 759.8999999999942,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 590.8999999999942,
+                "responseStart": 595.5999999999913,
+                "responseEnd": 766,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 591.0999999999913,
+                "responseStart": 595.5999999999913,
+                "responseEnd": 763.2999999999884,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 785,
+                "responseStart": 787.6999999999971,
+                "responseEnd": 998.7999999999884,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 786.1999999999971,
+                "responseStart": 787.8999999999942,
+                "responseEnd": 1414.699999999997,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 23183,
+          "legacyBaseline": false
+        },
+        {
+          "sample": 6,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 1.5,
+            "responseEnd": 169.29999999998836,
+            "domContentLoaded": 538,
+            "load": 538.0999999999913,
+            "fcp": 580,
+            "lcp": 580,
+            "rendererModuleEnd": 761.5999999999913,
+            "fontGateEnd": 994.6999999999971,
+            "assetResponse": 1410.2999999999884,
+            "assetDecoded": 1451.199999999997,
+            "rendererInitEnd": 1943.0999999999913,
+            "rendererResizeEnd": 2051.0999999999913,
+            "firstCompleteFrame": 2210.7999999999884,
+            "fadeStart": 2211.0999999999913,
+            "fullyVisible": 3348.2999999999884,
+            "longTaskCount": 24,
+            "longTaskTotal": 2080,
+            "blockingTime": 880
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 578.7999999999884,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 761.5999999999913,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 774,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 774,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 774,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 994.6999999999971,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 1410.2999999999884,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 1451.199999999997,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 1943.0999999999913,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 2051.0999999999913,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 2210.7999999999884,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 2211.0999999999913,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 3348.2999999999884,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 2210.7999999999884
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 3348.2999999999884
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 578.7999999999884,
+                "duration": 182.8000000000029
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 774,
+                "duration": 220.6999999999971
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 774,
+                "duration": 1169.0999999999913
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 774,
+                "duration": 1277.0999999999913
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 1410.2999999999884,
+                "duration": 40.90000000000873
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 3.5,
+                "responseEnd": 169.29999999998836,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 191.5,
+                "responseStart": 193.6999999999971,
+                "responseEnd": 407.8999999999942,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 192.59999999999127,
+                "responseStart": 201.29999999998836,
+                "responseEnd": 453.79999999998836,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 192.79999999998836,
+                "responseStart": 196.6999999999971,
+                "responseEnd": 369.1999999999971,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 581,
+                "responseStart": 583.5999999999913,
+                "responseEnd": 758.7999999999884,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 581.1999999999971,
+                "responseStart": 583.7999999999884,
+                "responseEnd": 750.7999999999884,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 582.1999999999971,
+                "responseStart": 585.3999999999942,
+                "responseEnd": 757.3999999999942,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 582.6999999999971,
+                "responseStart": 585.5,
+                "responseEnd": 754.6999999999971,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 776.7999999999884,
+                "responseStart": 778.6999999999971,
+                "responseEnd": 989.5,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 777.5999999999913,
+                "responseStart": 779,
+                "responseEnd": 1405.0999999999913,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 23162,
+          "legacyBaseline": false
+        },
+        {
+          "sample": 7,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 1.5,
+            "responseEnd": 168.40000000000873,
+            "domContentLoaded": 532.4000000000087,
+            "load": 532.4000000000087,
+            "fcp": 596,
+            "lcp": 596,
+            "rendererModuleEnd": 757.6000000000058,
+            "fontGateEnd": 989.1999999999971,
+            "assetResponse": 1405.300000000003,
+            "assetDecoded": 1450.6000000000058,
+            "rendererInitEnd": 1952.6000000000058,
+            "rendererResizeEnd": 2055.4000000000087,
+            "firstCompleteFrame": 2208,
+            "fadeStart": 2208.699999999997,
+            "fullyVisible": 3407.100000000006,
+            "longTaskCount": 25,
+            "longTaskTotal": 2130,
+            "blockingTime": 880
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 578.1000000000058,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 757.6000000000058,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 769.1000000000058,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 769.1000000000058,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 769.1000000000058,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 989.1999999999971,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 1405.300000000003,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 1450.6000000000058,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 1952.6000000000058,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 2055.4000000000087,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 2208,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 2208.699999999997,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 3407.100000000006,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 2208
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 3407.100000000006
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 578.1000000000058,
+                "duration": 179.5
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 769.1000000000058,
+                "duration": 220.09999999999127
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 769.1000000000058,
+                "duration": 1183.5
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 769.1000000000058,
+                "duration": 1286.300000000003
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 1405.300000000003,
+                "duration": 45.30000000000291
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 2.5,
+                "responseEnd": 168.40000000000873,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 188.5,
+                "responseStart": 192.3000000000029,
+                "responseEnd": 406.6000000000058,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 189.6999999999971,
+                "responseStart": 194.6999999999971,
+                "responseEnd": 451.90000000000873,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 190.5,
+                "responseStart": 194.8000000000029,
+                "responseEnd": 369.40000000000873,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 578.6000000000058,
+                "responseStart": 580.6999999999971,
+                "responseEnd": 748.8000000000029,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 582,
+                "responseStart": 583,
+                "responseEnd": 750.4000000000087,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 582.6000000000058,
+                "responseStart": 584.1000000000058,
+                "responseEnd": 754.6999999999971,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 583.1999999999971,
+                "responseStart": 585.4000000000087,
+                "responseEnd": 753.3000000000029,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 771.8000000000029,
+                "responseStart": 774.1000000000058,
+                "responseEnd": 984.3000000000029,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 772.6999999999971,
+                "responseStart": 774.4000000000087,
+                "responseEnd": 1400.1000000000058,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 23182,
+          "legacyBaseline": false
+        }
+      ],
+      "attemptFailures": [],
+      "summary": {
+        "metrics": {
+          "assetDecoded": {
+            "count": 7,
+            "min": 1441.6000000000058,
+            "max": 1468.7999999999884,
+            "median": 1456.5999999999985,
+            "p75": 1460.8500000000058,
+            "mad": 5.400000000001455
+          },
+          "assetResponse": {
+            "count": 7,
+            "min": 1399.800000000003,
+            "max": 1420.699999999997,
+            "median": 1410.1000000000058,
+            "p75": 1412.1499999999942,
+            "mad": 3.8999999999941792
+          },
+          "blockingTime": {
+            "count": 7,
+            "min": 876,
+            "max": 965,
+            "median": 880,
+            "p75": 890,
+            "mad": 2
+          },
+          "domContentLoaded": {
+            "count": 7,
+            "min": 531.1999999999971,
+            "max": 540.7000000000116,
+            "median": 536.5,
+            "p75": 539.25,
+            "mad": 4
+          },
+          "fadeStart": {
+            "count": 7,
+            "min": 2208.699999999997,
+            "max": 2244.4000000000087,
+            "median": 2213.5999999999985,
+            "p75": 2228.699999999997,
+            "mad": 2.900000000001455
+          },
+          "fcp": {
+            "count": 7,
+            "min": 572,
+            "max": 600,
+            "median": 584,
+            "p75": 590,
+            "mad": 8
+          },
+          "firstCompleteFrame": {
+            "count": 7,
+            "min": 2208,
+            "max": 2243.600000000006,
+            "median": 2213.5999999999985,
+            "p75": 2228.5,
+            "mad": 2.8000000000101863
+          },
+          "fontGateEnd": {
+            "count": 7,
+            "min": 988.3999999999942,
+            "max": 1003.7999999999884,
+            "median": 994.6999999999971,
+            "p75": 996.3000000000029,
+            "mad": 2.900000000008731
+          },
+          "fullyVisible": {
+            "count": 7,
+            "min": 3348.2999999999884,
+            "max": 3427.0999999999913,
+            "median": 3394.600000000006,
+            "p75": 3407.300000000003,
+            "mad": 26.5
+          },
+          "lcp": {
+            "count": 7,
+            "min": 572,
+            "max": 600,
+            "median": 584,
+            "p75": 590,
+            "mad": 8
+          },
+          "load": {
+            "count": 7,
+            "min": 531.8999999999942,
+            "max": 540.7000000000116,
+            "median": 536.5,
+            "p75": 539.3499999999985,
+            "mad": 4.099999999991269
+          },
+          "longTaskCount": {
+            "count": 7,
+            "min": 23,
+            "max": 25,
+            "median": 24,
+            "p75": 24.5,
+            "mad": 1
+          },
+          "longTaskTotal": {
+            "count": 7,
+            "min": 2028,
+            "max": 2150,
+            "median": 2080,
+            "p75": 2122.5,
+            "mad": 50
+          },
+          "rendererInitEnd": {
+            "count": 7,
+            "min": 1943.0999999999913,
+            "max": 1981.2999999999884,
+            "median": 1948.4999999999927,
+            "p75": 1960.9500000000044,
+            "mad": 4.100000000013097
+          },
+          "rendererModuleEnd": {
+            "count": 7,
+            "min": 756.1000000000058,
+            "max": 771.5,
+            "median": 761.5999999999913,
+            "p75": 764.9500000000044,
+            "mad": 3.999999999985448
+          },
+          "rendererResizeEnd": {
+            "count": 7,
+            "min": 2050.2000000000116,
+            "max": 2085.5999999999913,
+            "median": 2053.7999999999956,
+            "p75": 2067.050000000003,
+            "mad": 2.7000000000043656
+          },
+          "responseEnd": {
+            "count": 7,
+            "min": 168.3000000000029,
+            "max": 169.29999999998836,
+            "median": 168.5,
+            "p75": 168.99999999999636,
+            "mad": 0.19999999999708962
+          },
+          "ttfb": {
+            "count": 7,
+            "min": 1.1999999999970896,
+            "max": 4.899999999994179,
+            "median": 1.5,
+            "p75": 2.399999999997817,
+            "mad": 0.20000000000436557
+          }
+        },
+        "resources": {
+          "groups": {
+            "css": {
+              "decodedBodySize": {
+                "count": 7,
+                "min": 39846,
+                "max": 39846,
+                "median": 39846,
+                "p75": 39846,
+                "mad": 0
+              },
+              "requests": {
+                "count": 7,
+                "min": 2,
+                "max": 2,
+                "median": 2,
+                "p75": 2,
+                "mad": 0
+              },
+              "transferSize": {
+                "count": 7,
+                "min": 28118,
+                "max": 28118,
+                "median": 28118,
+                "p75": 28118,
+                "mad": 0
+              }
+            },
+            "document": {
+              "decodedBodySize": {
+                "count": 7,
+                "min": 1814,
+                "max": 1814,
+                "median": 1814,
+                "p75": 1814,
+                "mad": 0
+              },
+              "requests": {
+                "count": 7,
+                "min": 1,
+                "max": 1,
+                "median": 1,
+                "p75": 1,
+                "mad": 0
+              },
+              "transferSize": {
+                "count": 7,
+                "min": 980,
+                "max": 980,
+                "median": 980,
+                "p75": 980,
+                "mad": 0
+              }
+            },
+            "font": {
+              "decodedBodySize": {
+                "count": 7,
+                "min": 23312,
+                "max": 23312,
+                "median": 23312,
+                "p75": 23312,
+                "mad": 0
+              },
+              "requests": {
+                "count": 7,
+                "min": 1,
+                "max": 1,
+                "median": 1,
+                "p75": 1,
+                "mad": 0
+              },
+              "transferSize": {
+                "count": 7,
+                "min": 23612,
+                "max": 23612,
+                "median": 23612,
+                "p75": 23612,
+                "mad": 0
+              }
+            },
+            "image": {
+              "decodedBodySize": {
+                "count": 7,
+                "min": 443136,
+                "max": 443136,
+                "median": 443136,
+                "p75": 443136,
+                "mad": 0
+              },
+              "requests": {
+                "count": 7,
+                "min": 1,
+                "max": 1,
+                "median": 1,
+                "p75": 1,
+                "mad": 0
+              },
+              "transferSize": {
+                "count": 7,
+                "min": 443436,
+                "max": 443436,
+                "median": 443436,
+                "p75": 443436,
+                "mad": 0
+              }
+            },
+            "javascript": {
+              "decodedBodySize": {
+                "count": 7,
+                "min": 228371,
+                "max": 228371,
+                "median": 228371,
+                "p75": 228371,
+                "mad": 0
+              },
+              "requests": {
+                "count": 7,
+                "min": 5,
+                "max": 5,
+                "median": 5,
+                "p75": 5,
+                "mad": 0
+              },
+              "transferSize": {
+                "count": 7,
+                "min": 76382,
+                "max": 76382,
+                "median": 76382,
+                "p75": 76382,
+                "mad": 0
+              }
+            }
+          },
+          "totalRequests": {
+            "count": 7,
+            "min": 10,
+            "max": 10,
+            "median": 10,
+            "p75": 10,
+            "mad": 0
+          },
+          "totalTransferSize": {
+            "count": 7,
+            "min": 572528,
+            "max": 572528,
+            "median": 572528,
+            "p75": 572528,
+            "mad": 0
+          },
+          "totalDecodedBodySize": {
+            "count": 7,
+            "min": 736479,
+            "max": 736479,
+            "median": 736479,
+            "p75": 736479,
+            "mad": 0
+          }
+        }
+      }
+    },
+    "desktop": {
+      "config": {
+        "name": "desktop",
+        "gate": false,
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 2,
+        "isMobile": false,
+        "hasTouch": false,
+        "cpuThrottling": null,
+        "network": null,
+        "runs": 5
+      },
+      "fingerprint": "a617033aa15b3bcc",
+      "samples": [
+        {
+          "sample": 1,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 0.9000000000087311,
+            "responseEnd": 2.900000000008731,
+            "domContentLoaded": 42.69999999999709,
+            "load": 42.80000000000291,
+            "fcp": 64,
+            "lcp": 64,
+            "rendererModuleEnd": 61,
+            "fontGateEnd": 69.80000000000291,
+            "assetResponse": 71.5,
+            "assetDecoded": 111.30000000000291,
+            "rendererInitEnd": 272.40000000000873,
+            "rendererResizeEnd": 323.3000000000029,
+            "firstCompleteFrame": 430.8000000000029,
+            "fadeStart": 430.8000000000029,
+            "fullyVisible": 1615.199999999997,
+            "longTaskCount": 18,
+            "longTaskTotal": 1570,
+            "blockingTime": 670
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 52.69999999999709,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 61,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 64.10000000000582,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 64.10000000000582,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 64.10000000000582,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 69.80000000000291,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 71.5,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 111.30000000000291,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 272.40000000000873,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 323.3000000000029,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 430.8000000000029,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 430.8000000000029,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 1615.199999999997,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 430.8000000000029
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 1615.199999999997
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 52.69999999999709,
+                "duration": 8.30000000000291
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 64.10000000000582,
+                "duration": 5.69999999999709
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 64.10000000000582,
+                "duration": 208.3000000000029
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 64.10000000000582,
+                "duration": 259.1999999999971
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 71.5,
+                "duration": 39.80000000000291
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 2.400000000008731,
+                "responseEnd": 2.900000000008731,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 6.600000000005821,
+                "responseStart": 12.69999999999709,
+                "responseEnd": 13.400000000008731,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 6.900000000008731,
+                "responseStart": 13.5,
+                "responseEnd": 13.80000000000291,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 6.900000000008731,
+                "responseStart": 15.60000000000582,
+                "responseEnd": 22.60000000000582,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 53.10000000000582,
+                "responseStart": 57.5,
+                "responseEnd": 58.90000000000873,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 53.30000000000291,
+                "responseStart": 57.10000000000582,
+                "responseEnd": 58.80000000000291,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 53.40000000000873,
+                "responseStart": 58.19999999999709,
+                "responseEnd": 59.30000000000291,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 53.5,
+                "responseStart": 57.90000000000873,
+                "responseEnd": 59.19999999999709,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 64.69999999999709,
+                "responseStart": 66.30000000000291,
+                "responseEnd": 66.90000000000873,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 64.80000000000291,
+                "responseStart": 67,
+                "responseEnd": 70.30000000000291,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 20837,
+          "legacyBaseline": false
+        },
+        {
+          "sample": 2,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 1.3999999999941792,
+            "responseEnd": 3.3999999999941792,
+            "domContentLoaded": 43.19999999999709,
+            "load": 44.09999999999127,
+            "fcp": 68,
+            "lcp": 68,
+            "rendererModuleEnd": 63.89999999999418,
+            "fontGateEnd": 73.89999999999418,
+            "assetResponse": 74,
+            "assetDecoded": 114,
+            "rendererInitEnd": 267.3999999999942,
+            "rendererResizeEnd": 318.3999999999942,
+            "firstCompleteFrame": 427.1999999999971,
+            "fadeStart": 427.29999999998836,
+            "fullyVisible": 1652.199999999997,
+            "longTaskCount": 19,
+            "longTaskTotal": 1601,
+            "blockingTime": 651
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 54.09999999999127,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 63.89999999999418,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 66.89999999999418,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 66.89999999999418,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 66.89999999999418,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 73.89999999999418,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 74,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 114,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 267.3999999999942,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 318.3999999999942,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 427.1999999999971,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 427.29999999998836,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 1652.199999999997,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 427.1999999999971
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 1652.199999999997
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 54.09999999999127,
+                "duration": 9.80000000000291
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 66.89999999999418,
+                "duration": 7
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 66.89999999999418,
+                "duration": 200.5
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 66.89999999999418,
+                "duration": 251.5
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 74,
+                "duration": 40
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 2.599999999991269,
+                "responseEnd": 3.3999999999941792,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 7.899999999994179,
+                "responseStart": 10.89999999999418,
+                "responseEnd": 11.69999999999709,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 8.19999999999709,
+                "responseStart": 17.29999999998836,
+                "responseEnd": 23.19999999999709,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 8.39999999999418,
+                "responseStart": 14.89999999999418,
+                "responseEnd": 15.299999999988358,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 54.59999999999127,
+                "responseStart": 60,
+                "responseEnd": 61.09999999999127,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 54.69999999999709,
+                "responseStart": 58.89999999999418,
+                "responseEnd": 60.69999999999709,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 54.89999999999418,
+                "responseStart": 59.19999999999709,
+                "responseEnd": 60.89999999999418,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 55,
+                "responseStart": 58.19999999999709,
+                "responseEnd": 58.69999999999709,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 67.39999999999418,
+                "responseStart": 69.19999999999709,
+                "responseEnd": 70.09999999999127,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 67.59999999999127,
+                "responseStart": 69.69999999999709,
+                "responseEnd": 72.39999999999418,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 20841,
+          "legacyBaseline": false
+        },
+        {
+          "sample": 3,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 1,
+            "responseEnd": 2.5,
+            "domContentLoaded": 38.89999999999418,
+            "load": 38.89999999999418,
+            "fcp": 60,
+            "lcp": 60,
+            "rendererModuleEnd": 58,
+            "fontGateEnd": 66.89999999999418,
+            "assetResponse": 68.09999999999127,
+            "assetDecoded": 108,
+            "rendererInitEnd": 258.3000000000029,
+            "rendererResizeEnd": 309.1999999999971,
+            "firstCompleteFrame": 418.8999999999942,
+            "fadeStart": 419,
+            "fullyVisible": 1638.3999999999942,
+            "longTaskCount": 19,
+            "longTaskTotal": 1593,
+            "blockingTime": 643
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 48.89999999999418,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 58,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 61.39999999999418,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 61.39999999999418,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 61.39999999999418,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 66.89999999999418,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 68.09999999999127,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 108,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 258.3000000000029,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 309.1999999999971,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 418.8999999999942,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 419,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 1638.3999999999942,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 418.8999999999942
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 1638.3999999999942
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 48.89999999999418,
+                "duration": 9.10000000000582
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 61.39999999999418,
+                "duration": 5.5
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 61.39999999999418,
+                "duration": 196.90000000000873
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 61.39999999999418,
+                "duration": 247.8000000000029
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 68.09999999999127,
+                "duration": 39.90000000000873
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 1.8999999999941792,
+                "responseEnd": 2.5,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 5.899999999994179,
+                "responseStart": 8.5,
+                "responseEnd": 9,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 6.19999999999709,
+                "responseStart": 11.89999999999418,
+                "responseEnd": 17.80000000000291,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 6.30000000000291,
+                "responseStart": 9.099999999991269,
+                "responseEnd": 9.5,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 49.39999999999418,
+                "responseStart": 53.39999999999418,
+                "responseEnd": 54.5,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 49.59999999999127,
+                "responseStart": 53.19999999999709,
+                "responseEnd": 54.09999999999127,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 49.69999999999709,
+                "responseStart": 53.80000000000291,
+                "responseEnd": 54.80000000000291,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 49.80000000000291,
+                "responseStart": 52.69999999999709,
+                "responseEnd": 53.69999999999709,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 61.80000000000291,
+                "responseStart": 63.39999999999418,
+                "responseEnd": 64.30000000000291,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 62,
+                "responseStart": 64,
+                "responseEnd": 66.69999999999709,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 20843,
+          "legacyBaseline": false
+        },
+        {
+          "sample": 4,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 1.6000000000058208,
+            "responseEnd": 3.1999999999970896,
+            "domContentLoaded": 41,
+            "load": 41.79999999998836,
+            "fcp": 64,
+            "lcp": 64,
+            "rendererModuleEnd": 61.79999999998836,
+            "fontGateEnd": 71.79999999998836,
+            "assetResponse": 71.89999999999418,
+            "assetDecoded": 112,
+            "rendererInitEnd": 269.09999999999127,
+            "rendererResizeEnd": 319.79999999998836,
+            "firstCompleteFrame": 430.59999999999127,
+            "fadeStart": 430.6999999999971,
+            "fullyVisible": 1649.3999999999942,
+            "longTaskCount": 19,
+            "longTaskTotal": 1596,
+            "blockingTime": 646
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 52.59999999999127,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 61.79999999998836,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 64.89999999999418,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 64.89999999999418,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 64.89999999999418,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 71.79999999998836,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 71.89999999999418,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 112,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 269.09999999999127,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 319.79999999998836,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 430.59999999999127,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 430.6999999999971,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 1649.3999999999942,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 430.59999999999127
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 1649.3999999999942
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 52.59999999999127,
+                "duration": 9.19999999999709
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 64.89999999999418,
+                "duration": 6.899999999994179
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 64.89999999999418,
+                "duration": 204.1999999999971
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 64.89999999999418,
+                "duration": 254.89999999999418
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 71.89999999999418,
+                "duration": 40.10000000000582
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 2.6999999999970896,
+                "responseEnd": 3.1999999999970896,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 7,
+                "responseStart": 9.799999999988358,
+                "responseEnd": 10.69999999999709,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 7.19999999999709,
+                "responseStart": 13.39999999999418,
+                "responseEnd": 21.29999999998836,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 7.2999999999883585,
+                "responseStart": 11,
+                "responseEnd": 12.299999999988358,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 53.09999999999127,
+                "responseStart": 57.19999999999709,
+                "responseEnd": 58.09999999999127,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 53.19999999999709,
+                "responseStart": 56.79999999998836,
+                "responseEnd": 58,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 53.29999999998836,
+                "responseStart": 57.59999999999127,
+                "responseEnd": 58.19999999999709,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 53.5,
+                "responseStart": 56.39999999999418,
+                "responseEnd": 57.89999999999418,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 65.39999999999418,
+                "responseStart": 67.29999999998836,
+                "responseEnd": 68.59999999999127,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 65.69999999999709,
+                "responseStart": 68,
+                "responseEnd": 70.59999999999127,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 20842,
+          "legacyBaseline": false
+        },
+        {
+          "sample": 5,
+          "valid": true,
+          "errors": [],
+          "metrics": {
+            "ttfb": 1.0999999999912689,
+            "responseEnd": 2.8000000000029104,
+            "domContentLoaded": 40.60000000000582,
+            "load": 40.60000000000582,
+            "fcp": 60,
+            "lcp": 60,
+            "rendererModuleEnd": 59.5,
+            "fontGateEnd": 68.69999999999709,
+            "assetResponse": 70,
+            "assetDecoded": 110.39999999999418,
+            "rendererInitEnd": 262.6999999999971,
+            "rendererResizeEnd": 313.6999999999971,
+            "firstCompleteFrame": 423.3000000000029,
+            "fadeStart": 423.3000000000029,
+            "fullyVisible": 1597.6000000000058,
+            "longTaskCount": 18,
+            "longTaskTotal": 1546,
+            "blockingTime": 646
+          },
+          "entries": {
+            "marks": [
+              {
+                "name": "thoughtcast:renderer-module:start",
+                "startTime": 48.60000000000582,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-module:end",
+                "startTime": 59.5,
+                "detail": {
+                  "variant": "hybrid-canvas"
+                }
+              },
+              {
+                "name": "thoughtcast:scene-init:start",
+                "startTime": 62.10000000000582,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-init:start",
+                "startTime": 62.10000000000582,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:start",
+                "startTime": 62.10000000000582,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:fonts:gate-end",
+                "startTime": 68.69999999999709,
+                "detail": {
+                  "loaded": true,
+                  "timedOut": false
+                }
+              },
+              {
+                "name": "thoughtcast:asset:response:/scene/machine-pen.webp",
+                "startTime": 70,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:asset:decoded:/scene/machine-pen.webp",
+                "startTime": 110.39999999999418,
+                "detail": {
+                  "url": "/scene/machine-pen.webp"
+                }
+              },
+              {
+                "name": "thoughtcast:renderer-init:end",
+                "startTime": 262.6999999999971,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:renderer-resize:end",
+                "startTime": 313.6999999999971,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:first-frame",
+                "startTime": 423.3000000000029,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fade-start",
+                "startTime": 423.3000000000029,
+                "detail": null
+              },
+              {
+                "name": "thoughtcast:scene:fully-visible",
+                "startTime": 1597.6000000000058,
+                "detail": null
+              }
+            ],
+            "measures": [
+              {
+                "name": "thoughtcast:measure:time-to-first-frame",
+                "startTime": 0,
+                "duration": 423.3000000000029
+              },
+              {
+                "name": "thoughtcast:measure:time-to-fully-visible",
+                "startTime": 0,
+                "duration": 1597.6000000000058
+              },
+              {
+                "name": "thoughtcast:measure:renderer-module",
+                "startTime": 48.60000000000582,
+                "duration": 10.89999999999418
+              },
+              {
+                "name": "thoughtcast:measure:font-gate",
+                "startTime": 62.10000000000582,
+                "duration": 6.599999999991269
+              },
+              {
+                "name": "thoughtcast:measure:renderer-init",
+                "startTime": 62.10000000000582,
+                "duration": 200.59999999999127
+              },
+              {
+                "name": "thoughtcast:measure:scene-init",
+                "startTime": 62.10000000000582,
+                "duration": 251.59999999999127
+              },
+              {
+                "name": "thoughtcast:measure:asset-decode:/scene/machine-pen.webp",
+                "startTime": 70,
+                "duration": 40.39999999999418
+              }
+            ]
+          },
+          "resources": {
+            "entries": [
+              {
+                "name": "http://127.0.0.1:35731/",
+                "initiatorType": "navigation",
+                "startTime": 0,
+                "responseStart": 2.1999999999970896,
+                "responseEnd": 2.8000000000029104,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-500-normal.woff2",
+                "initiatorType": "link",
+                "startTime": 6.5,
+                "responseStart": 9.10000000000582,
+                "responseEnd": 9.69999999999709,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-CWQXytFa.js",
+                "initiatorType": "script",
+                "startTime": 6.80000000000291,
+                "responseStart": 12.19999999999709,
+                "responseEnd": 20.30000000000291,
+                "transferSize": 68077,
+                "decodedBodySize": 213371
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/index-BQA7o3G5.css",
+                "initiatorType": "link",
+                "startTime": 6.899999999994179,
+                "responseStart": 11.69999999999709,
+                "responseEnd": 13.19999999999709,
+                "transferSize": 4158,
+                "decodedBodySize": 16186
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/renderer-BL-nZ6Ww.js",
+                "initiatorType": "script",
+                "startTime": 49,
+                "responseStart": 52.69999999999709,
+                "responseEnd": 55.39999999999418,
+                "transferSize": 3882,
+                "decodedBodySize": 8682
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/assets-C-ocKgAT.js",
+                "initiatorType": "script",
+                "startTime": 49.10000000000582,
+                "responseStart": 52.30000000000291,
+                "responseEnd": 55.10000000000582,
+                "transferSize": 1160,
+                "decodedBodySize": 1617
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/layers-WDF9yDDk.js",
+                "initiatorType": "script",
+                "startTime": 49.19999999999709,
+                "responseStart": 54.5,
+                "responseEnd": 55.69999999999709,
+                "transferSize": 2073,
+                "decodedBodySize": 3811
+              },
+              {
+                "name": "http://127.0.0.1:35731/assets/masked-machine-TcaYH1ja.js",
+                "initiatorType": "script",
+                "startTime": 49.39999999999418,
+                "responseStart": 54,
+                "responseEnd": 55.5,
+                "transferSize": 1190,
+                "decodedBodySize": 890
+              },
+              {
+                "name": "http://127.0.0.1:35731/fonts/cormorant-garamond-latin-400-italic.woff2",
+                "initiatorType": "css",
+                "startTime": 62.60000000000582,
+                "responseStart": 64.80000000000291,
+                "responseEnd": 65.89999999999418,
+                "transferSize": 23960,
+                "decodedBodySize": 23660
+              },
+              {
+                "name": "http://127.0.0.1:35731/scene/machine-pen.webp",
+                "initiatorType": "img",
+                "startTime": 62.89999999999418,
+                "responseStart": 65.39999999999418,
+                "responseEnd": 68.69999999999709,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            ],
+            "groups": {
+              "document": {
+                "requests": 1,
+                "transferSize": 980,
+                "decodedBodySize": 1814
+              },
+              "font": {
+                "requests": 1,
+                "transferSize": 23612,
+                "decodedBodySize": 23312
+              },
+              "javascript": {
+                "requests": 5,
+                "transferSize": 76382,
+                "decodedBodySize": 228371
+              },
+              "css": {
+                "requests": 2,
+                "transferSize": 28118,
+                "decodedBodySize": 39846
+              },
+              "image": {
+                "requests": 1,
+                "transferSize": 443436,
+                "decodedBodySize": 443136
+              }
+            },
+            "totalRequests": 10,
+            "totalTransferSize": 572528,
+            "totalDecodedBodySize": 736479
+          },
+          "sceneState": "visible",
+          "canvasPixelChecksum": 20840,
+          "legacyBaseline": false
+        }
+      ],
+      "attemptFailures": [],
+      "summary": {
+        "metrics": {
+          "assetDecoded": {
+            "count": 5,
+            "min": 108,
+            "max": 114,
+            "median": 111.30000000000291,
+            "p75": 112,
+            "mad": 0.9000000000087311
+          },
+          "assetResponse": {
+            "count": 5,
+            "min": 68.09999999999127,
+            "max": 74,
+            "median": 71.5,
+            "p75": 71.89999999999418,
+            "mad": 1.5
+          },
+          "blockingTime": {
+            "count": 5,
+            "min": 643,
+            "max": 670,
+            "median": 646,
+            "p75": 651,
+            "mad": 3
+          },
+          "domContentLoaded": {
+            "count": 5,
+            "min": 38.89999999999418,
+            "max": 43.19999999999709,
+            "median": 41,
+            "p75": 42.69999999999709,
+            "mad": 1.6999999999970896
+          },
+          "fadeStart": {
+            "count": 5,
+            "min": 419,
+            "max": 430.8000000000029,
+            "median": 427.29999999998836,
+            "p75": 430.6999999999971,
+            "mad": 3.500000000014552
+          },
+          "fcp": {
+            "count": 5,
+            "min": 60,
+            "max": 68,
+            "median": 64,
+            "p75": 64,
+            "mad": 4
+          },
+          "firstCompleteFrame": {
+            "count": 5,
+            "min": 418.8999999999942,
+            "max": 430.8000000000029,
+            "median": 427.1999999999971,
+            "p75": 430.59999999999127,
+            "mad": 3.6000000000058208
+          },
+          "fontGateEnd": {
+            "count": 5,
+            "min": 66.89999999999418,
+            "max": 73.89999999999418,
+            "median": 69.80000000000291,
+            "p75": 71.79999999998836,
+            "mad": 1.999999999985448
+          },
+          "fullyVisible": {
+            "count": 5,
+            "min": 1597.6000000000058,
+            "max": 1652.199999999997,
+            "median": 1638.3999999999942,
+            "p75": 1649.3999999999942,
+            "mad": 13.80000000000291
+          },
+          "lcp": {
+            "count": 5,
+            "min": 60,
+            "max": 68,
+            "median": 64,
+            "p75": 64,
+            "mad": 4
+          },
+          "load": {
+            "count": 5,
+            "min": 38.89999999999418,
+            "max": 44.09999999999127,
+            "median": 41.79999999998836,
+            "p75": 42.80000000000291,
+            "mad": 1.1999999999825377
+          },
+          "longTaskCount": {
+            "count": 5,
+            "min": 18,
+            "max": 19,
+            "median": 19,
+            "p75": 19,
+            "mad": 0
+          },
+          "longTaskTotal": {
+            "count": 5,
+            "min": 1546,
+            "max": 1601,
+            "median": 1593,
+            "p75": 1596,
+            "mad": 8
+          },
+          "rendererInitEnd": {
+            "count": 5,
+            "min": 258.3000000000029,
+            "max": 272.40000000000873,
+            "median": 267.3999999999942,
+            "p75": 269.09999999999127,
+            "mad": 4.69999999999709
+          },
+          "rendererModuleEnd": {
+            "count": 5,
+            "min": 58,
+            "max": 63.89999999999418,
+            "median": 61,
+            "p75": 61.79999999998836,
+            "mad": 1.5
+          },
+          "rendererResizeEnd": {
+            "count": 5,
+            "min": 309.1999999999971,
+            "max": 323.3000000000029,
+            "median": 318.3999999999942,
+            "p75": 319.79999999998836,
+            "mad": 4.69999999999709
+          },
+          "responseEnd": {
+            "count": 5,
+            "min": 2.5,
+            "max": 3.3999999999941792,
+            "median": 2.900000000008731,
+            "p75": 3.1999999999970896,
+            "mad": 0.29999999998835847
+          },
+          "ttfb": {
+            "count": 5,
+            "min": 0.9000000000087311,
+            "max": 1.6000000000058208,
+            "median": 1.0999999999912689,
+            "p75": 1.3999999999941792,
+            "mad": 0.1999999999825377
+          }
+        },
+        "resources": {
+          "groups": {
+            "css": {
+              "decodedBodySize": {
+                "count": 5,
+                "min": 39846,
+                "max": 39846,
+                "median": 39846,
+                "p75": 39846,
+                "mad": 0
+              },
+              "requests": {
+                "count": 5,
+                "min": 2,
+                "max": 2,
+                "median": 2,
+                "p75": 2,
+                "mad": 0
+              },
+              "transferSize": {
+                "count": 5,
+                "min": 28118,
+                "max": 28118,
+                "median": 28118,
+                "p75": 28118,
+                "mad": 0
+              }
+            },
+            "document": {
+              "decodedBodySize": {
+                "count": 5,
+                "min": 1814,
+                "max": 1814,
+                "median": 1814,
+                "p75": 1814,
+                "mad": 0
+              },
+              "requests": {
+                "count": 5,
+                "min": 1,
+                "max": 1,
+                "median": 1,
+                "p75": 1,
+                "mad": 0
+              },
+              "transferSize": {
+                "count": 5,
+                "min": 980,
+                "max": 980,
+                "median": 980,
+                "p75": 980,
+                "mad": 0
+              }
+            },
+            "font": {
+              "decodedBodySize": {
+                "count": 5,
+                "min": 23312,
+                "max": 23312,
+                "median": 23312,
+                "p75": 23312,
+                "mad": 0
+              },
+              "requests": {
+                "count": 5,
+                "min": 1,
+                "max": 1,
+                "median": 1,
+                "p75": 1,
+                "mad": 0
+              },
+              "transferSize": {
+                "count": 5,
+                "min": 23612,
+                "max": 23612,
+                "median": 23612,
+                "p75": 23612,
+                "mad": 0
+              }
+            },
+            "image": {
+              "decodedBodySize": {
+                "count": 5,
+                "min": 443136,
+                "max": 443136,
+                "median": 443136,
+                "p75": 443136,
+                "mad": 0
+              },
+              "requests": {
+                "count": 5,
+                "min": 1,
+                "max": 1,
+                "median": 1,
+                "p75": 1,
+                "mad": 0
+              },
+              "transferSize": {
+                "count": 5,
+                "min": 443436,
+                "max": 443436,
+                "median": 443436,
+                "p75": 443436,
+                "mad": 0
+              }
+            },
+            "javascript": {
+              "decodedBodySize": {
+                "count": 5,
+                "min": 228371,
+                "max": 228371,
+                "median": 228371,
+                "p75": 228371,
+                "mad": 0
+              },
+              "requests": {
+                "count": 5,
+                "min": 5,
+                "max": 5,
+                "median": 5,
+                "p75": 5,
+                "mad": 0
+              },
+              "transferSize": {
+                "count": 5,
+                "min": 76382,
+                "max": 76382,
+                "median": 76382,
+                "p75": 76382,
+                "mad": 0
+              }
+            }
+          },
+          "totalRequests": {
+            "count": 5,
+            "min": 10,
+            "max": 10,
+            "median": 10,
+            "p75": 10,
+            "mad": 0
+          },
+          "totalTransferSize": {
+            "count": 5,
+            "min": 572528,
+            "max": 572528,
+            "median": 572528,
+            "p75": 572528,
+            "mad": 0
+          },
+          "totalDecodedBodySize": {
+            "count": 5,
+            "min": 736479,
+            "max": 736479,
+            "median": 736479,
+            "p75": 736479,
+            "mad": 0
+          }
+        }
+      }
+    }
+  }
+}
