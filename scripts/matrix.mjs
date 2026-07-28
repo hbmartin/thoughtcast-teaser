@@ -158,3 +158,4 @@ const failed = results.filter(
 console.log(
 	failed.length === 0 ? "MATRIX PASS" : `MATRIX FAIL (${failed.length})`,
 );
+if (failed.length > 0) process.exitCode = 1;

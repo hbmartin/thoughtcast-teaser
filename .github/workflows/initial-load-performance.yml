@@ -50,6 +50,9 @@ jobs:
           PERF_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
           PERF_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
           PERF_RESET_ANCHOR: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_anchor || false }}
+          # GitHub's Ubuntu runner blocks Chrome's namespace sandbox. Keep
+          # sandbox disabling scoped to this isolated benchmark step.
+          PERF_CHROME_NO_SANDBOX: "true"
         run: pnpm perf:ci
       - name: Add benchmark summary
         if: always()
@@ -62,6 +65,7 @@ jobs:
           path: .perf-ci/
           retention-days: 90
           if-no-files-found: error
+          include-hidden-files: true
 
   record-history:
     name: Record performance history

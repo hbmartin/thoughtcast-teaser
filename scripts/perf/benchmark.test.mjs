@@ -1,6 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { collectSample } from "./benchmark.mjs";
+import { chromeLaunchArgs, collectSample } from "./benchmark.mjs";
+
+test("Chrome keeps its sandbox outside explicitly configured CI", () => {
+	const args = chromeLaunchArgs({ disableSandbox: false });
+	assert.equal(args.includes("--no-sandbox"), false);
+	assert.equal(args.includes("--disable-setuid-sandbox"), false);
+});
+
+test("Chrome disables its sandbox when the isolated runner requires it", () => {
+	const args = chromeLaunchArgs({ disableSandbox: true });
+	assert.ok(args.includes("--no-sandbox"));
+	assert.ok(args.includes("--disable-setuid-sandbox"));
+});
 
 test("collectSample closes its browser context when newPage fails", async () => {
 	let closed = false;

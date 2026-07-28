@@ -37,3 +37,12 @@ test("the benchmark cancels superseded pull-request runs", () => {
 		/cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/,
 	);
 });
+
+test("the benchmark opts into runner-specific Chrome sandbox handling", () => {
+	assert.match(benchmarkJob, /PERF_CHROME_NO_SANDBOX: "true"/);
+});
+
+test("the benchmark uploads its hidden result directory", () => {
+	assert.match(benchmarkJob, /path: \.perf-ci\//);
+	assert.match(benchmarkJob, /include-hidden-files: true/);
+});
