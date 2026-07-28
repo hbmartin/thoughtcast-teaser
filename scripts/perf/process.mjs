@@ -148,12 +148,7 @@ export async function startReadyServer(
 			return { child, port: candidatePort, url };
 		} catch (error) {
 			const exitedEarly = hasExited(child);
-			try {
-				await stopServer(child);
-			} catch (stopError) {
-				// best-effort cleanup; the readiness error below is the diagnosis
-				console.error(`server cleanup failed: ${stopError.message}`);
-			}
+			await stopServerBestEffort(child);
 			lastError = error;
 			if (port !== null || !exitedEarly) throw error;
 		}
@@ -163,26 +158,32 @@ export async function startReadyServer(
 	);
 }
 
-function signalGroup(pid, signal) {
+function signalGroup(pid, signal, killProcess = process.kill) {
 	try {
-		process.kill(-pid, signal);
+		killProcess(-pid, signal);
 		return true;
-	} catch {
-		// ESRCH: every process in the group is already gone
-		return false;
+	} catch (error) {
+		if (error?.code === "ESRCH") {
+			// Every process in the group is already gone.
+			return false;
+		}
+		throw error;
 	}
 }
 
-async function waitForGroupExit(pid, timeout) {
+async function waitForGroupExit(pid, timeout, killProcess) {
 	const deadline = Date.now() + timeout;
-	while (signalGroup(pid, 0)) {
+	while (signalGroup(pid, 0, killProcess)) {
 		if (Date.now() >= deadline) return false;
 		await new Promise((resolve) => setTimeout(resolve, 100));
 	}
 	return true;
 }
 
-export async function stopServer(child, { gracePeriodMs = 5_000 } = {}) {
+export async function stopServer(
+	child,
+	{ gracePeriodMs = 5_000, killProcess = process.kill } = {},
+) {
 	if (!child || !Number.isInteger(child.pid)) return;
 	if (process.platform === "win32") {
 		if (hasExited(child)) return;
@@ -211,7 +212,7 @@ export async function stopServer(child, { gracePeriodMs = 5_000 } = {}) {
 	const exited = hasExited(child)
 		? null
 		: new Promise((resolve) => child.once("exit", resolve));
-	if (!signalGroup(child.pid, "SIGTERM")) return;
+	if (!signalGroup(child.pid, "SIGTERM", killProcess)) return;
 	if (exited) {
 		let gracefulTimeout;
 		await Promise.race([
@@ -222,13 +223,29 @@ export async function stopServer(child, { gracePeriodMs = 5_000 } = {}) {
 		]);
 		clearTimeout(gracefulTimeout);
 	} else {
-		await waitForGroupExit(child.pid, gracePeriodMs);
+		await waitForGroupExit(child.pid, gracePeriodMs, killProcess);
 	}
-	if (signalGroup(child.pid, 0)) {
-		signalGroup(child.pid, "SIGKILL");
-		await waitForGroupExit(child.pid, gracePeriodMs);
+	const groupSurvivedTerm = signalGroup(child.pid, 0, killProcess);
+	if (groupSurvivedTerm) {
+		signalGroup(child.pid, "SIGKILL", killProcess);
 	}
 	if (exited && !hasExited(child)) await exited;
+	if (
+		groupSurvivedTerm &&
+		!(await waitForGroupExit(child.pid, gracePeriodMs, killProcess))
+	) {
+		throw new Error(
+			`server process group ${child.pid} survived SIGKILL for ${gracePeriodMs}ms`,
+		);
+	}
+}
+
+export async function stopServerBestEffort(child, options) {
+	try {
+		await stopServer(child, options);
+	} catch (error) {
+		console.error(`server cleanup failed: ${error.message}`);
+	}
 }
 
 export function argumentValue(args, name, fallback = null) {

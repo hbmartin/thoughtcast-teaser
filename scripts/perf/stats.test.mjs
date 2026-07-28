@@ -110,13 +110,26 @@ test("an incompatible anchor is reported and skipped", () => {
 	assert.match(comparison.warnings.join("\n"), /incompatible/);
 });
 
-test("a base/head fingerprint mismatch is a hard failure", () => {
+test("a base/head fingerprint mismatch skips only the incompatible checks", () => {
 	const comparison = compareResults({
-		base: result("base", 1_000, 2_000, "profile-2"),
-		head: result("head", 1_000, 2_000),
+		base: result("base", 100, 200, "profile-2"),
+		head: result("head", 1_501, 2_501),
+		anchor: result("anchor", 1_501, 2_501),
 	});
 	assert.equal(comparison.passed, false);
 	assert.match(comparison.failures.join("\n"), /fingerprints differ/);
+	assert.doesNotMatch(
+		comparison.failures.join("\n"),
+		/PR regression threshold/,
+	);
+	assert.equal(
+		comparison.checks.some((check) => check.scope === "pull-request-base"),
+		false,
+	);
+	assert.equal(
+		comparison.checks.some((check) => check.scope === "historical-anchor"),
+		true,
+	);
 });
 
 test("missing samples fail profile validation", () => {

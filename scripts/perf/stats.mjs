@@ -165,31 +165,32 @@ export function compareResults({ base, head, anchor = null }) {
 
 		const baseFingerprint = base?.profiles?.[profileName]?.fingerprint;
 		const headFingerprint = head?.profiles?.[profileName]?.fingerprint;
-		if (
-			baseFingerprint &&
-			headFingerprint &&
-			baseFingerprint !== headFingerprint
-		) {
+		const fingerprintsDiffer = Boolean(
+			baseFingerprint && headFingerprint && baseFingerprint !== headFingerprint,
+		);
+		if (fingerprintsDiffer) {
 			failures.push(`base and head ${profileName} profile fingerprints differ`);
 		}
 
-		for (const metric of GATED_METRICS) {
-			const baseValue = metricMedian(base, profileName, metric);
-			const headValue = metricMedian(head, profileName, metric);
-			const outcome = evaluateThreshold(baseValue, headValue, PR_THRESHOLD);
-			checks.push({
-				scope: "pull-request-base",
-				profile: profileName,
-				metric,
-				base: baseValue,
-				head: headValue,
-				threshold: PR_THRESHOLD,
-				...outcome,
-			});
-			if (outcome.failed) {
-				failures.push(
-					`${profileName} ${metric} exceeds the PR regression threshold`,
-				);
+		if (!fingerprintsDiffer) {
+			for (const metric of GATED_METRICS) {
+				const baseValue = metricMedian(base, profileName, metric);
+				const headValue = metricMedian(head, profileName, metric);
+				const outcome = evaluateThreshold(baseValue, headValue, PR_THRESHOLD);
+				checks.push({
+					scope: "pull-request-base",
+					profile: profileName,
+					metric,
+					base: baseValue,
+					head: headValue,
+					threshold: PR_THRESHOLD,
+					...outcome,
+				});
+				if (outcome.failed) {
+					failures.push(
+						`${profileName} ${metric} exceeds the PR regression threshold`,
+					);
+				}
 			}
 		}
 

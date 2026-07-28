@@ -8,6 +8,7 @@ import {
 	run,
 	startReadyServer,
 	stopServer,
+	stopServerBestEffort,
 } from "./process.mjs";
 import {
 	compareResults,
@@ -76,6 +77,8 @@ const server = await startReadyServer(repo, {
 });
 const url = server.url;
 
+let benchmarkError = null;
+
 try {
 	const executablePath = await ensurePinnedChrome();
 	const targets = aa
@@ -108,9 +111,12 @@ try {
 	process.stdout.write(summary);
 	console.log(`results: ${outDir}`);
 	if (!comparison.passed) process.exitCode = 1;
-} finally {
-	await stopServer(server.child).catch((error) => {
-		// best-effort cleanup; keep any benchmark failure as the exit reason
-		console.error(`server cleanup failed: ${error.message}`);
-	});
+} catch (error) {
+	benchmarkError = error;
 }
+
+if (benchmarkError) {
+	await stopServerBestEffort(server.child);
+	throw benchmarkError;
+}
+await stopServer(server.child);
