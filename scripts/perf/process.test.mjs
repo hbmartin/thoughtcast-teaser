@@ -33,7 +33,58 @@ test("waitForServer bounds a stalled readiness response", async (t) => {
 });
 
 test("stopServer recognizes a process that already exited by signal", async () => {
-	await stopServer({ exitCode: null, signalCode: "SIGTERM" });
+	const child = {
+		pid: 123_456,
+		exitCode: null,
+		signalCode: "SIGTERM",
+		once() {
+			assert.fail("an exited child should not register an exit listener");
+		},
+	};
+	await stopServer(child, {
+		killProcess() {
+			const error = new Error("process group is gone");
+			error.code = "ESRCH";
+			throw error;
+		},
+	});
+});
+
+test("stopServer surfaces process-group signaling errors", {
+	skip: process.platform === "win32",
+}, async () => {
+	const error = new Error("operation not permitted");
+	error.code = "EPERM";
+	await assert.rejects(
+		stopServer(
+			{ pid: 123_456, exitCode: null, signalCode: "SIGTERM" },
+			{
+				killProcess() {
+					throw error;
+				},
+			},
+		),
+		(candidate) => candidate === error,
+	);
+});
+
+test("stopServer reports a process group that survives SIGKILL", {
+	skip: process.platform === "win32",
+}, async () => {
+	const signals = [];
+	await assert.rejects(
+		stopServer(
+			{ pid: 123_456, exitCode: null, signalCode: "SIGTERM" },
+			{
+				gracePeriodMs: 0,
+				killProcess(_pid, signal) {
+					signals.push(signal);
+				},
+			},
+		),
+		/survived SIGKILL/,
+	);
+	assert.ok(signals.includes("SIGKILL"));
 });
 
 test("stopServer escalates to SIGKILL when SIGTERM is ignored", {

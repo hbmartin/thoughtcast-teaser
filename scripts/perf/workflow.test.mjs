@@ -27,8 +27,14 @@ test("the history job does not persist checkout credentials", () => {
 });
 
 test("the history job records results even when the gate fails", () => {
-	assert.match(recordHistoryJob, /always\(\)/);
-	assert.match(recordHistoryJob, /needs\.benchmark\.result == 'failure'/);
+	assert.ok(
+		recordHistoryJob.includes(`    if: >-
+      always() &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name != 'pull_request' &&
+      (needs.benchmark.result == 'success' || needs.benchmark.result == 'failure')`),
+		"history job must retain its complete main-branch result gate",
+	);
 });
 
 test("the benchmark cancels superseded pull-request runs", () => {

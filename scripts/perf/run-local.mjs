@@ -76,6 +76,8 @@ const server = await startReadyServer(repo, {
 });
 const url = server.url;
 
+let benchmarkError = null;
+
 try {
 	const executablePath = await ensurePinnedChrome();
 	const targets = aa
@@ -108,9 +110,21 @@ try {
 	process.stdout.write(summary);
 	console.log(`results: ${outDir}`);
 	if (!comparison.passed) process.exitCode = 1;
-} finally {
-	await stopServer(server.child).catch((error) => {
-		// best-effort cleanup; keep any benchmark failure as the exit reason
-		console.error(`server cleanup failed: ${error.message}`);
-	});
+} catch (error) {
+	benchmarkError = error;
 }
+
+let cleanupError = null;
+try {
+	await stopServer(server.child);
+} catch (error) {
+	cleanupError = error;
+}
+
+if (benchmarkError) {
+	if (cleanupError) {
+		console.error(`server cleanup failed: ${cleanupError.message}`);
+	}
+	throw benchmarkError;
+}
+if (cleanupError) throw cleanupError;
