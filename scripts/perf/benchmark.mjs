@@ -15,6 +15,16 @@ import { aggregateSamples, profileFingerprint } from "./stats.mjs";
 
 const PERF_PREFIX = "thoughtcast:";
 
+export function chromeLaunchArgs({
+	disableSandbox = process.env.PERF_CHROME_NO_SANDBOX === "true",
+} = {}) {
+	const args = ["--hide-scrollbars", "--disable-dev-shm-usage", "--enable-gpu"];
+	if (disableSandbox) {
+		args.push("--no-sandbox", "--disable-setuid-sandbox");
+	}
+	return args;
+}
+
 export async function ensurePinnedChrome() {
 	if (process.env.PERF_CHROME_PATH) {
 		await access(process.env.PERF_CHROME_PATH);
@@ -506,7 +516,7 @@ export async function runBenchmark({
 	const browser = await puppeteer.launch({
 		executablePath,
 		headless: "shell",
-		args: ["--hide-scrollbars", "--disable-dev-shm-usage", "--enable-gpu"],
+		args: chromeLaunchArgs(),
 	});
 	try {
 		const browserVersion = await browser.version();

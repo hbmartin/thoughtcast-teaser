@@ -227,6 +227,22 @@ export function compareResults({ base, head, anchor = null }) {
 		}
 	}
 
+	// non-gated profiles never fail the gate, but broken samples should still
+	// surface as warnings instead of disappearing from the report entirely
+	const profileNames = new Set(
+		[base, head].flatMap((result) => Object.keys(result?.profiles ?? {})),
+	);
+	for (const profileName of profileNames) {
+		if (GATED_PROFILES.includes(profileName)) continue;
+		const problems = [];
+		for (const result of [base, head]) {
+			if (result?.profiles?.[profileName]) {
+				validateProfile(result, profileName, problems);
+			}
+		}
+		warnings.push(...problems.map((problem) => `non-gated ${problem}`));
+	}
+
 	if (!anchor) {
 		warnings.push("no historical anchor is available; anchor checks skipped");
 	}

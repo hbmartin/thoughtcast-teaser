@@ -9,13 +9,26 @@ const workflow = await readFile(
 	),
 	"utf8",
 );
-const benchmarkJob = workflow.slice(
-	workflow.indexOf("  benchmark:"),
-	workflow.indexOf("  record-history:"),
+const benchmarkStart = workflow.indexOf("  benchmark:");
+const recordHistoryStart = workflow.indexOf("  record-history:");
+assert.ok(
+	benchmarkStart >= 0 && recordHistoryStart > benchmarkStart,
+	"workflow must define the benchmark and record-history jobs in order",
 );
+const benchmarkJob = workflow.slice(benchmarkStart, recordHistoryStart);
+const recordHistoryJob = workflow.slice(recordHistoryStart);
 
 test("the PR benchmark does not persist checkout credentials", () => {
 	assert.match(benchmarkJob, /persist-credentials: false/);
+});
+
+test("the history job does not persist checkout credentials", () => {
+	assert.match(recordHistoryJob, /persist-credentials: false/);
+});
+
+test("the history job records results even when the gate fails", () => {
+	assert.match(recordHistoryJob, /always\(\)/);
+	assert.match(recordHistoryJob, /needs\.benchmark\.result == 'failure'/);
 });
 
 test("the benchmark cancels superseded pull-request runs", () => {
@@ -23,4 +36,13 @@ test("the benchmark cancels superseded pull-request runs", () => {
 		benchmarkJob,
 		/cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/,
 	);
+});
+
+test("the benchmark opts into runner-specific Chrome sandbox handling", () => {
+	assert.match(benchmarkJob, /PERF_CHROME_NO_SANDBOX: "true"/);
+});
+
+test("the benchmark uploads its hidden result directory", () => {
+	assert.match(benchmarkJob, /path: \.perf-ci\//);
+	assert.match(benchmarkJob, /include-hidden-files: true/);
 });

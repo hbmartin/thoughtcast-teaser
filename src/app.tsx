@@ -14,11 +14,17 @@ function setMetaContent(selector: string, content: string): void {
 	if (element) element.content = content;
 }
 
+function setLinkHref(selector: string, href: string): void {
+	const element = document.querySelector<HTMLLinkElement>(selector);
+	if (element) element.href = href;
+}
+
 export function setRouteMetadata(rawPathname: string): void {
 	const metadata = routeMetadata(rawPathname);
 	document.title = metadata.title;
 	setMetaContent('meta[name="description"]', metadata.description);
 	setMetaContent('meta[name="robots"]', metadata.robots);
+	setLinkHref('link[rel="canonical"]', metadata.canonicalUrl);
 	setMetaContent('meta[property="og:title"]', metadata.title);
 	setMetaContent('meta[property="og:description"]', metadata.description);
 	setMetaContent('meta[property="og:url"]', metadata.canonicalUrl);

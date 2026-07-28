@@ -11,6 +11,8 @@ void main() {
 // dark engraved field -> ripple plate + crests -> chart -> machine texture
 // (masked, over the rings) -> ink drop -> engraved text -> grain/vignette.
 // All coords in CSS px, origin top-left, y down (matches SceneLayout).
+// GLSL ES leaves smoothstep undefined for edge0 >= edge1 — keep edges
+// ascending and write falling ramps as 1.0 - smoothstep(lo, hi, x).
 export const FRAGMENT_SRC = `#version 300 es
 precision highp float;
 
@@ -83,11 +85,11 @@ vec2 ringField(vec2 p) {
 	            + 0.05 * sin(uTime * 0.2 + ring * 1.7);
 	ring = floor(u);
 
-	float aa = fwidth(u);
+	float aa = max(fwidth(u), 1e-4);
 	float hw = 0.13 + 0.17 * exp(-r * 3.0);          // heavier near center
 	hw *= 0.6 + 0.8 * hash1(ring);                    // per-ring weight
 	hw *= 0.75 + 0.5 * vnoise2(vec2(theta * 8.0, ring)); // pressure along ring
-	float line = smoothstep(hw + aa, hw - aa, abs(fract(u) - 0.5));
+	float line = 1.0 - smoothstep(hw - aa, hw + aa, abs(fract(u) - 0.5));
 	// band-limit: collapse to average tone when a period is under ~2 px
 	line = mix(line, hw * 2.0, smoothstep(0.25, 0.5, aa));
 
@@ -106,12 +108,13 @@ vec3 chartLayer(vec2 p, vec3 col) {
 	float pitch = uChartRect.w;
 	if (p.y < top - 8.0 || p.y > bottom + 8.0) return col;
 	float band = smoothstep(top - 6.0, top + 14.0, p.y)
-	           * smoothstep(bottom + 6.0, bottom - 14.0, p.y);
+	           * (1.0 - smoothstep(bottom - 14.0, bottom + 6.0, p.y));
 
 	// faint square grid, centered on the ripple axis
 	float gx = abs(fract((p.x - uRippleCenter.x) / pitch + 0.5) - 0.5) * pitch;
 	float gy = abs(fract((p.y - baseline) / pitch + 0.5) - 0.5) * pitch;
-	float grid = (smoothstep(0.7, 0.2, gx) + smoothstep(0.7, 0.2, gy)) * 0.10;
+	float grid = ((1.0 - smoothstep(0.2, 0.7, gx))
+	            + (1.0 - smoothstep(0.2, 0.7, gy))) * 0.10;
 	col += CREAM * grid * band;
 
 	float u = p.x / uRes.x;
@@ -124,9 +127,9 @@ vec3 chartLayer(vec2 p, vec3 col) {
 	vec4 bdata = texture(uDataTex, vec2(bc / uRes.x, 0.5));
 	float amp = (baseline - top) * 0.52;
 	float h = bdata.r * amp;
-	float inBarX = smoothstep(barPitch * 0.36, barPitch * 0.30, abs(p.x - bc));
-	float upper = smoothstep(1.0, -1.0, baseline - h - p.y);
-	float lower = smoothstep(1.0, -1.0, p.y - (baseline + h * 0.72));
+	float inBarX = 1.0 - smoothstep(barPitch * 0.30, barPitch * 0.36, abs(p.x - bc));
+	float upper = 1.0 - smoothstep(-1.0, 1.0, baseline - h - p.y);
+	float lower = 1.0 - smoothstep(-1.0, 1.0, p.y - (baseline + h * 0.72));
 	float bar = inBarX * upper * lower * band;
 	// engraved texture inside bars: horizontal hatch
 	float hatch = 0.75 + 0.25 * smoothstep(0.3, 0.7, fract(p.y * 0.5));
@@ -144,7 +147,7 @@ vec3 chartLayer(vec2 p, vec3 col) {
 	float slope = (lyR - ly) / 2.0;
 	float w = 0.8 * sqrt(1.0 + slope * slope);
 	float dLine = abs(p.y - ly) / max(w, 0.75);
-	float lineM = smoothstep(1.8, 0.4, dLine) * band;
+	float lineM = (1.0 - smoothstep(0.4, 1.8, dLine)) * band;
 	// traveling highlight on the line
 	float head = exp(-pow((u - fract(uTime * 0.045)) * 30.0, 2.0));
 	vec3 lineColor = mix(CREAM, uAccent, uAccentAmt * head);
@@ -157,7 +160,7 @@ vec3 chartLayer(vec2 p, vec3 col) {
 	vec4 mdata = texture(uDataTex, vec2(mcx / uRes.x, 0.5));
 	float my = lineMid - (mdata.g * 2.0 - 1.0) * lineAmp;
 	float dDot = length(vec2(p.x - mcx, p.y - my));
-	float dotM = smoothstep(2.4, 1.2, dDot) * band;
+	float dotM = (1.0 - smoothstep(1.2, 2.4, dDot)) * band;
 	col += mix(CREAM, uAccent, uAccentAmt * head) * dotM * 0.7;
 	return col;
 }
@@ -241,13 +244,14 @@ void main() {
 		vec2 dscaled = dp / (vec2(uDrop.z, uDrop.w) * max(uDrop.y * uScale, 0.3));
 		float dd = length(dscaled);
 		// teardrop: circle + upward cusp
-		float cusp = smoothstep(0.5, 0.0, abs(dscaled.x)) * smoothstep(0.0, -1.6, dscaled.y);
-		float body = smoothstep(1.0, 0.82, dd);
+		float cusp = (1.0 - smoothstep(0.0, 0.5, abs(dscaled.x)))
+		           * (1.0 - smoothstep(-1.6, 0.0, dscaled.y));
+		float body = 1.0 - smoothstep(0.82, 1.0, dd);
 		float drop = clamp(body + cusp * 0.6, 0.0, 1.0) * uDropMisc.x;
 		vec3 dropColor = mix(vec3(0.06), uAccent * 0.85, uAccentAmt * 0.85);
 		// dark bead with a bright specular rim
 		col = mix(col, dropColor, drop);
-		float rim = smoothstep(0.25, 0.0, abs(dd - 0.7)) * uDropMisc.x;
+		float rim = (1.0 - smoothstep(0.0, 0.25, abs(dd - 0.7))) * uDropMisc.x;
 		col += mix(CREAM, uAccent, uAccentAmt) * rim * 0.35;
 		// glow halo when accented
 		col += uAccent * uAccentAmt * exp(-dd * 2.2) * 0.18 * uDropMisc.x;
@@ -276,7 +280,7 @@ void main() {
 
 	// film grain at 24 fps cadence, luminance-weighted toward midtones
 	float l = dot(col, vec3(0.299, 0.587, 0.114));
-	float gAmp = 0.05 * (0.3 + smoothstep(0.0, 0.25, l) * smoothstep(1.0, 0.6, l));
+	float gAmp = 0.05 * (0.3 + smoothstep(0.0, 0.25, l) * (1.0 - smoothstep(0.6, 1.0, l)));
 	float g = hash2(floor(gl_FragCoord.xy) + vec2(floor(t * 24.0) * 17.0, 3.0));
 	col += (g - 0.5) * gAmp;
 

@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
-      group: initial-load-performance-${{ github.workflow }}-${{ github.ref }}
+      group: ${{ github.workflow }}-${{ github.ref }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -50,6 +50,9 @@ jobs:
           PERF_HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
           PERF_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
           PERF_RESET_ANCHOR: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_anchor || false }}
+          # GitHub's Ubuntu runner blocks Chrome's namespace sandbox. Keep
+          # sandbox disabling scoped to this isolated benchmark step.
+          PERF_CHROME_NO_SANDBOX: "true"
         run: pnpm perf:ci
       - name: Add benchmark summary
         if: always()
@@ -62,10 +65,17 @@ jobs:
           path: .perf-ci/
           retention-days: 90
           if-no-files-found: error
+          include-hidden-files: true
 
   record-history:
     name: Record performance history
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # always(): a gate failure on main still produces head.json, and those
+    # regressing commits are the history we most want recorded
+    if: >-
+      always() &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name != 'pull_request' &&
+      (needs.benchmark.result == 'success' || needs.benchmark.result == 'failure')
     needs: benchmark
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -78,6 +88,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22.13.0
@@ -90,9 +101,20 @@ jobs:
         env:
           RESET_ANCHOR: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_anchor || false }}
           RESET_REASON: ${{ inputs.reset_reason || '' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          if [[ ! -f .perf-ci/head.json ]]; then
+            echo "benchmark produced no head.json; skipping history note" >&2
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # step-scoped push credentials: checkout ran with
+          # persist-credentials: false, so nothing lands in .git/config
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          export GIT_CONFIG_VALUE_0
           args=(store --result .perf-ci/head.json --sha "$GITHUB_SHA")
           if [[ "$RESET_ANCHOR" == "true" ]]; then
             if [[ -z "$RESET_REASON" ]]; then

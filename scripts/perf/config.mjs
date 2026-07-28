@@ -34,6 +34,12 @@ export const GATED_PROFILES = Object.entries(PERFORMANCE_PROFILES)
 	.filter(([, profile]) => profile.gate)
 	.map(([name]) => name);
 
+// compareResults iterates only gated profiles, so an empty list would make
+// the CI regression gate pass unconditionally without any signal
+if (GATED_PROFILES.length === 0) {
+	throw new Error("at least one performance profile must set gate: true");
+}
+
 export const REQUIRED_MARKS = [
 	"thoughtcast:renderer-module:start",
 	"thoughtcast:renderer-module:end",
